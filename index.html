@@ -1,0 +1,2550 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โครงการพัฒนาทักษะอุตสาหกรรมด้านเทคโนโลยีและระบบอัตโนมัติสำหรับนักเรียนอาชีวะ | Delta & สอศ.</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Thai & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Thai"', 'Inter', 'Arial', 'sans-serif'],
+                        inter: ['Inter', 'Arial', 'sans-serif'],
+                    },
+                    colors: {
+                        delta: {
+                            blue: '#0087DC',
+                            navy: '#005088',
+                            dark: '#003865',
+                            cyan: '#4DD0E1',
+                            teal: '#00A896',
+                            green: '#009639',
+                            greenDark: '#00782D',
+                            lime: '#AEEA00',
+                            bg: '#F4F7FA'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 35px -10px rgba(0, 80, 136, 0.10)',
+                        'card': '0 4px 20px -2px rgba(15, 23, 42, 0.06)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans Thai', 'Inter', Arial, sans-serif;
+            background-color: #F4F7FA;
+            color: #0F172A;
+        }
+        .delta-ci-bar {
+            background: linear-gradient(90deg, #005088 0%, #0087DC 35%, #4DD0E1 62%, #00A896 80%, #009639 100%);
+        }
+        .hero-delta-gradient {
+            background: linear-gradient(135deg, #003865 0%, #005088 55%, #0077B6 100%);
+        }
+        .tech-dots {
+            background-image: radial-gradient(rgba(0, 135, 220, 0.14) 1.2px, transparent 1.2px);
+            background-size: 22px 22px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-delta-blue selection:text-white">
+
+    <!-- Delta CI Top Accent Strip -->
+    <div class="h-1.5 w-full delta-ci-bar"></div>
+
+    <!-- Top Utility & Admin Access Bar -->
+    <div class="bg-slate-900 text-white text-xs py-2 px-4 border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-delta-green/25 text-emerald-300 border border-delta-green/40">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5 animate-pulse"></span>
+                    <span>Delta Electronics (Thailand) PCL. BP5 (DET8) • เปิดรับจองตารางอบรม ปวส. (รอบละ 12 คน)</span>
+                </span>
+            </div>
+            
+            <div class="flex items-center gap-2.5 flex-wrap">
+                <!-- Logged-in Admin Indicator -->
+                <div id="admin-session-pill" class="hidden items-center gap-2 bg-slate-800 border border-slate-700 px-2.5 py-1 rounded-lg text-[11px]">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span id="session-username" class="font-inter font-bold text-white">Natboonl</span>
+                    <span id="session-role-badge" class="px-1.5 py-0.2 rounded bg-delta-green text-white font-semibold text-[10px]">Master Admin</span>
+                    <button onclick="logoutAdmin()" class="text-rose-400 hover:text-rose-300 ml-1 underline font-medium" title="ออกจากระบบ">
+                        ออก
+                    </button>
+                </div>
+
+                <!-- View Switcher -->
+                <div class="bg-slate-800 p-0.5 rounded-lg flex items-center border border-slate-700">
+                    <button id="btn-view-college" onclick="switchViewMode('college')" class="px-2.5 py-1 rounded-md font-medium transition-all bg-delta-blue text-white shadow-sm flex items-center gap-1.5">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>หน้าสำหรับวิทยาลัย</span>
+                    </button>
+                    <button id="btn-view-admin" onclick="handleAdminNavClick()" class="px-2.5 py-1 rounded-md font-medium transition-all text-slate-300 hover:text-white flex items-center gap-1.5 relative">
+                        <i class="fa-solid fa-lock" id="admin-lock-icon"></i>
+                        <span id="admin-nav-text">เข้าสู่ระบบแอดมิน</span>
+                        <span id="admin-pending-badge" class="hidden ml-1 px-1.5 py-0.2 bg-amber-400 text-slate-900 font-bold rounded-full text-[10px]">0</span>
+                    </button>
+                </div>
+
+                <!-- Language Toggle -->
+                <button onclick="toggleLanguage()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 px-2.5 py-1 rounded-lg font-inter font-semibold text-xs flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-globe text-delta-cyan"></i>
+                    <span id="lang-label">TH / EN</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Brand Header -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+                <img 
+                    src="https://www.deltathailand.com/th/images/logo-2026.png" 
+                    alt="Delta Electronics Thailand" 
+                    class="h-7 sm:h-9 w-auto object-contain"
+                    onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Delta_Electronics_logo.svg/320px-Delta_Electronics_logo.svg.png';"
+                />
+                <div class="h-7 w-[1px] bg-slate-300"></div>
+                <div class="flex items-center gap-2">
+                    <img 
+                        src="https://upload.wikimedia.org/wikipedia/th/5/50/%E0%B8%95%E0%B8%A3%E0%B8%B2%E0%B8%AA%E0%B8%B3%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%93%E0%B8%B0%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AD%E0%B8%B2%E0%B8%8A%E0%B8%B5%E0%B8%A7%E0%B8%A8%E0%B8%B6%E0%B8%81%E0%B8%A9%E0%B8%B2.svg" 
+                        alt="สำนักงานคณะกรรมการการอาชีวศึกษา (สอศ.)" 
+                        class="h-8 sm:h-12 w-auto object-contain"
+                    />
+                    <div class="hidden xl:block leading-tight">
+                        <div class="text-xs font-bold text-[#005088]">สำนักงานคณะกรรมการการอาชีวศึกษา</div>
+                        <div class="text-[10px] text-slate-500">Office of the Vocational Education Commission</div>
+                    </div>
+                </div>
+            </div>
+
+            <nav id="college-nav-links" class="hidden lg:flex items-center justify-center flex-1 gap-5 xl:gap-7 text-sm font-semibold text-slate-700">
+                <a href="#about-project" class="hover:text-delta-blue transition whitespace-nowrap">ที่มาและคุณสมบัติ</a>
+                <a href="#curriculum" class="hover:text-delta-blue transition whitespace-nowrap">หลักสูตร 3 วัน</a>
+                <a href="#benefits" class="hover:text-delta-blue transition whitespace-nowrap">สิทธิประโยชน์</a>
+                <a href="#available-schedule" class="hover:text-delta-blue transition whitespace-nowrap">ตารางอบรมที่ว่าง</a>
+                <a href="#contact-footer" class="hover:text-delta-blue transition whitespace-nowrap">ติดต่อประสานงาน</a>
+            </nav>
+
+            <div class="flex items-center shrink-0">
+                <a href="#available-schedule" id="nav-cta-btn" class="bg-delta-green hover:bg-delta-greenDark text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm hover:shadow transition flex items-center gap-2 whitespace-nowrap">
+                    <i class="fa-regular fa-calendar-check"></i>
+                    <span>ดูตารางอบรมที่ว่าง</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- COLLEGE LANDING PAGE VIEW                                             -->
+    <!-- ===================================================================== -->
+    <main id="college-view-container">
+        
+        <!-- Hero Section -->
+        <section class="hero-delta-gradient text-white relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10 pointer-events-none">
+                <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <pattern id="delta-grid" width="44" height="44" patternUnits="userSpaceOnUse">
+                            <path d="M 44 0 L 0 0 0 44" fill="none" stroke="white" stroke-width="1"/>
+                        </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#delta-grid)" />
+                </svg>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative z-10">
+                <div class="grid lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-delta-green text-white text-xs font-bold shadow-sm">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>ฟรี! ไม่มีค่าใช้จ่ายตลอดโครงการ</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/30 text-white text-xs font-semibold">
+                                <i class="fa-solid fa-users text-delta-cyan"></i>
+                                <span>รับจำนวนจำกัด รอบละ 12 คนเท่านั้น</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-semibold">
+                                <i class="fa-solid fa-calendar-star"></i>
+                                <span>เริ่มเปิดอบรมตั้งแต่เดือนพฤษภาคม พ.ศ. 2569 เป็นต้นไป</span>
+                            </span>
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <h1 class="text-2xl sm:text-4xl lg:text-[40px] font-extrabold leading-tight tracking-tight">
+                                โครงการพัฒนาทักษะอุตสาหกรรมด้านเทคโนโลยีและระบบอัตโนมัติสำหรับนักเรียนอาชีวะ
+                            </h1>
+                            <p class="font-inter text-base sm:text-xl font-bold text-delta-cyan tracking-wide">
+                                Vocational Industry Skills in Technology & Automation
+                            </p>
+                        </div>
+                        
+                        <p class="text-blue-50 text-sm sm:text-base leading-relaxed max-w-2xl bg-white/10 p-4 rounded-2xl border border-white/15 backdrop-blur-sm">
+                            ยกระดับทักษะฝีมืออาชีวะไทย ก้าวทันเทคโนโลยีอุตสาหกรรม 4.0 เรียนรู้ภาคทฤษฎีและฝึกปฏิบัติจริงกับผู้เชี่ยวชาญ ณ ศูนย์พัฒนาทักษะอุตสาหกรรมฯ บริษัท เดลต้า อีเลคทรอนิคส์ (ประเทศไทย) จำกัด (มหาชน)
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                            <a href="#available-schedule" class="bg-delta-green hover:bg-delta-greenDark text-white font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-emerald-950/30 transition transform hover:-translate-y-0.5 flex items-center gap-2.5 text-sm sm:text-base">
+                                <i class="fa-solid fa-calendar-check"></i>
+                                <span>ดูตารางอบรมที่ว่าง & กดจองรอบ</span>
+                            </a>
+                            <a href="#curriculum" class="bg-white text-delta-navy hover:bg-blue-50 font-bold px-6 py-3.5 rounded-xl shadow-md transition flex items-center gap-2 text-sm sm:text-base">
+                                <i class="fa-solid fa-list-check text-delta-blue"></i>
+                                <span>ดูตารางเรียน 3 วัน (PLC / HMI / Robotics)</span>
+                            </a>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-4 pt-5 border-t border-white/20 max-w-xl">
+                            <div>
+                                <div class="text-xl sm:text-2xl font-extrabold font-inter text-white">3 Days</div>
+                                <div class="text-xs text-blue-100">08:30 – 15:30/16:00 น.</div>
+                            </div>
+                            <div>
+                                <div class="text-xl sm:text-2xl font-extrabold font-inter text-delta-lime">12 Seats</div>
+                                <div class="text-xs text-blue-100">จำกัดรอบละ 12 คน</div>
+                            </div>
+                            <div>
+                                <div class="text-xl sm:text-2xl font-extrabold font-inter text-delta-cyan">80%+</div>
+                                <div class="text-xs text-blue-100">เกณฑ์รับเกียรติบัตร</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Process Card -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white text-slate-900 rounded-2xl p-6 sm:p-7 shadow-2xl border border-slate-100 relative overflow-hidden">
+                            <div class="h-1.5 w-full delta-ci-bar absolute top-0 left-0"></div>
+                            <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100 pt-1">
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-delta-green">สำหรับวิทยาลัยในสังกัด สอศ.</span>
+                                    <h3 class="text-lg font-extrabold text-delta-navy mt-0.5">ขั้นตอนการจองตารางอบรม</h3>
+                                </div>
+                                <div class="w-11 h-11 rounded-xl bg-blue-50 text-delta-blue flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-clipboard-list"></i>
+                                </div>
+                            </div>
+
+                            <ol class="space-y-4 text-sm">
+                                <li class="flex items-start gap-3">
+                                    <span class="w-6 h-6 rounded-full bg-delta-navy text-white font-inter font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                    <div>
+                                        <p class="font-bold text-slate-900">ตรวจสอบตารางอบรมที่ว่าง (3 วัน)</p>
+                                        <p class="text-slate-600 text-xs mt-0.5 leading-relaxed">เลือกรอบวันที่สะดวกตามปฏิทินฝึกอบรมของศูนย์ฯ (รับจำกัดรอบละ 12 คน)</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-6 h-6 rounded-full bg-delta-blue text-white font-inter font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                    <div>
+                                        <p class="font-bold text-slate-900">กรอกข้อมูลวิทยาลัยและช่องทางติดต่อ (LINE / โทร / อีเมล)</p>
+                                        <p class="text-slate-600 text-xs mt-0.5 leading-relaxed">สาขาเทคโนโลยีไฟฟ้ากำลัง, อิเล็กทรอนิกส์ และแมคคาทรอนิคส์ (ปวส. ปี 2 จะพิจารณาเป็นพิเศษ)</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-6 h-6 rounded-full bg-delta-green text-white font-inter font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                    <div>
+                                        <p class="font-bold text-slate-900">แอดมินยืนยันกลับภายใน 3–5 วันทำการ</p>
+                                        <p class="text-slate-600 text-xs mt-0.5 leading-relaxed">ระบบจะแจ้งเตือนผู้ประสานงานอัตโนมัติ และอัปเดตสถานะบนหน้าเว็บไซต์ทันที</p>
+                                    </div>
+                                </li>
+                            </ol>
+
+                            <div class="mt-6 pt-4 border-t border-slate-100 bg-slate-50 -mx-6 -mb-6 sm:-mx-7 sm:-mb-7 p-4 rounded-b-2xl flex items-center justify-between">
+                                <div class="text-xs font-medium text-slate-700">
+                                    <i class="fa-solid fa-location-dot text-delta-blue mr-1"></i>
+                                    ศูนย์พัฒนาทักษะอุตสาหกรรมฯ เดลต้า โรง 8
+                                </div>
+                                <a href="#available-schedule" class="text-xs font-bold text-delta-blue hover:text-delta-navy flex items-center gap-1">
+                                    <span>เลือกวันที่ว่าง</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 1 & 2: ที่มาและวัตถุประสงค์ + คุณสมบัติผู้สมัคร -->
+        <section id="about-project" class="py-14 bg-white border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+                    <div class="lg:col-span-7 bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200/90 flex flex-col justify-between">
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-delta-navy/10 text-delta-navy text-xs font-bold mb-3">
+                                <span class="w-2 h-2 rounded-full bg-delta-navy"></span>
+                                <span>1. ที่มาและวัตถุประสงค์โครงการ</span>
+                            </div>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
+                                ความร่วมมือระหว่าง บมจ. เดลต้า อีเลคทรอนิคส์ (ประเทศไทย) และ สำนักงานคณะกรรมการการอาชีวศึกษา (สอศ.)
+                            </h2>
+                            <div class="mt-4 space-y-3.5 text-sm sm:text-base text-slate-700 leading-relaxed">
+                                <p class="flex items-start gap-3">
+                                    <i class="fa-solid fa-building-circle-check text-delta-blue mt-1 shrink-0"></i>
+                                    <span>
+                                        จัดตั้ง <strong>ศูนย์พัฒนาทักษะอุตสาหกรรมด้านเทคโนโลยีและระบบอัตโนมัติ (Industrial Automation Training Center)</strong> ภายในสถานประกอบการ ณ บริษัท เดลต้า อีเลคทรอนิคส์ (ประเทศไทย) จำกัด (มหาชน) เริ่มเปิดอบรมตั้งแต่เดือนพฤษภาคม พ.ศ. 2569 เป็นต้นไป
+                                    </span>
+                                </p>
+                                <p class="flex items-start gap-3">
+                                    <i class="fa-solid fa-seedling text-delta-green mt-1 shrink-0"></i>
+                                    <span>
+                                        มุ่งมั่นสร้างประโยชน์ต่อสังคมอย่างยั่งยืน ผ่านการยกระดับศักยภาพเยาวชนอาชีวะไทยให้เชี่ยวชาญเทคโนโลยีสมัยใหม่ด้าน <strong>PLC, HMI และ Robotics</strong> และพร้อมก้าวสู่การทำงานจริงในภาคอุตสาหกรรม 4.0
+                                    </span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-5 border-t border-slate-200 flex flex-wrap items-center gap-2.5">
+                            <span class="text-xs font-bold text-slate-500 uppercase mr-1">เทคโนโลยีหลักที่ฝึกอบรม:</span>
+                            <span class="px-3 py-1 rounded-lg bg-delta-navy text-white text-xs font-bold font-inter">PLC</span>
+                            <span class="px-3 py-1 rounded-lg bg-delta-blue text-white text-xs font-bold font-inter">HMI</span>
+                            <span class="px-3 py-1 rounded-lg bg-delta-green text-white text-xs font-bold font-inter">Robotics</span>
+                            <span class="px-3 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold">Integrated Machine Systems</span>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-8 border-2 border-delta-blue/25 shadow-soft flex flex-col justify-between">
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-delta-blue/10 text-delta-blue text-xs font-bold mb-3">
+                                <span class="w-2 h-2 rounded-full bg-delta-blue"></span>
+                                <span>2. คุณสมบัติผู้สมัคร</span>
+                            </div>
+                            <h3 class="text-xl font-extrabold text-slate-900">เกณฑ์การคัดเลือกนักศึกษาเข้าอบรม</h3>
+
+                            <ul class="mt-5 space-y-4 text-sm text-slate-700">
+                                <li class="flex items-start gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-blue-50 text-delta-blue flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-user-graduate"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-slate-900">ระดับการศึกษาและพื้นที่</div>
+                                        <p class="text-slate-600 text-xs sm:text-sm mt-0.5">
+                                            นักศึกษาระดับประกาศนียบัตรวิชาชีพชั้นสูง (<strong>ปวส.</strong>) จากสถานศึกษาในจังหวัดสมุทรปราการและทั่วประเทศ
+                                        </p>
+                                    </div>
+                                </li>
+
+                                <li class="flex items-start gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-teal-50 text-delta-teal flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-gears"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-slate-900">สาขาวิชาที่เปิดรับ</div>
+                                        <div class="flex flex-wrap gap-1.5 mt-1.5">
+                                            <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 font-semibold text-xs border border-slate-200">เทคโนโลยีไฟฟ้ากำลัง</span>
+                                            <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 font-semibold text-xs border border-slate-200">อิเล็กทรอนิกส์</span>
+                                            <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 font-semibold text-xs border border-slate-200">แมคคาทรอนิคส์</span>
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <li class="flex items-start gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-emerald-50 text-delta-green flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-layer-group"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-slate-900">ระดับชั้นที่เปิดรับ</div>
+                                        <p class="text-slate-600 text-xs sm:text-sm mt-0.5">
+                                            <strong>ปวส. ปี 2 จะพิจารณาเป็นพิเศษ</strong> <span class="text-slate-500">(รับทั้ง ปวส. ชั้นปีที่ 1 และ 2)</span>
+                                        </p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                            <span class="font-semibold text-slate-600">จำนวนผู้เข้าอบรมต่อรุ่น:</span>
+                            <span class="px-3 py-1 rounded-full bg-delta-green/10 text-delta-green font-extrabold">จำกัดรอบละ 12 คนเท่านั้น</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: โครงสร้างหลักสูตร 3 วัน -->
+        <section id="curriculum" class="py-16 tech-dots border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-delta-blue/10 text-delta-blue text-xs font-bold mb-2">
+                            <span class="w-2 h-2 rounded-full bg-delta-blue"></span>
+                            <span>3. โครงสร้างหลักสูตร 3 วัน (PLC, HMI และ Robotics)</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                            สรุปเนื้อหาการฝึกอบรมภาคทฤษฎีและปฏิบัติจริง 3 วัน
+                        </h2>
+                        <p class="text-slate-600 text-sm mt-1">
+                            ครอบคลุมการใช้งานอุปกรณ์ PLC, HMI, หุ่นยนต์อุตสาหกรรม (Robotics) และการบำรุงรักษา/แก้ไขปัญหาเครื่องจักรจริง
+                        </p>
+                    </div>
+                    <div class="inline-flex items-center gap-2 text-xs sm:text-sm bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-sm font-semibold text-delta-navy">
+                        <i class="fa-regular fa-clock text-delta-green"></i>
+                        <span>เวลาอบรม: 08:30 – 15:30 / 16:00 น.</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- DAY 1 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-card border border-slate-200 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute top-0 left-0 right-0 h-2 bg-delta-navy"></div>
+                        <div>
+                            <div class="flex items-center justify-between mb-3 pt-1">
+                                <span class="px-3 py-1 rounded-lg bg-delta-navy text-white font-inter font-bold text-xs">DAY 1 | PLC & HMI</span>
+                                <span class="text-xs font-semibold text-slate-500">08:30 – 15:30 น.</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-slate-900 mb-2">
+                                พื้นฐาน PLC และ HMI (ใช้งานและ Monitor ได้)
+                            </h3>
+                            <p class="text-xs text-slate-500 mb-4">
+                                เรียนรู้โครงสร้างพื้นฐาน การต่อวงจร I/O การเชื่อมต่อระบบสื่อสาร และการเขียนโปรแกรมควบคุมลอจิกเบื้องต้นร่วมกับหน้าจอ HMI
+                            </p>
+                            <ul class="space-y-2.5 text-sm text-slate-700">
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check-circle text-delta-navy mt-1 text-xs shrink-0"></i>
+                                    <span><strong>ปฐมนิเทศ & พื้นฐาน PLC:</strong> โครงสร้างส่วนประกอบ, ชนิด I/O, Sensor & Actuator และการต่อ Input/Output</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check-circle text-delta-navy mt-1 text-xs shrink-0"></i>
+                                    <span><strong>โปรแกรม Delta PLC เบื้องต้น:</strong> การเชื่อมต่อ PLC, สร้างโปรเจกต์, Monitor Online และตรวจสถานะ DI/DO</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check-circle text-delta-navy mt-1 text-xs shrink-0"></i>
+                                    <span><strong>คำสั่งพื้นฐาน Delta PLC:</strong> Bit Logic, Counter, Timer และทดสอบการทำงาน Sensor/Actuator</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check-circle text-delta-navy mt-1 text-xs shrink-0"></i>
+                                    <span><strong>พื้นฐาน Delta HMI:</strong> ออกแบบหน้าจอหลัก, Alarm, Manual, สถานะ Counter และทดลอง Switch/Lamp</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                            <span class="text-slate-500">ท้ายวัน: แบบทดสอบ 10 ข้อ + ตรวจภาคปฏิบัติ</span>
+                            <button onclick="openSyllabusTab('day1')" class="text-delta-navy font-bold hover:underline">ดูตารางเวลา →</button>
+                        </div>
+                    </div>
+
+                    <!-- DAY 2 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-card border border-slate-200 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute top-0 left-0 right-0 h-2 bg-delta-blue"></div>
+                        <div>
+                            <div class="flex items-center justify-between mb-3 pt-1">
+                                <span class="px-3 py-1 rounded-lg bg-delta-blue text-white font-inter font-bold text-xs">DAY 2 | ROBOTICS</span>
+                                <span class="text-xs font-semibold text-slate-500">08:30 – 15:30 น.</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-slate-900 mb-2">
+                                พื้นฐาน Robot (ใช้งาน + Reset + Recovery)
+                            </h3>
+                            <p class="text-xs text-slate-500 mb-4">
+                                เรียนรู้หลักการทำงานและความปลอดภัยของหุ่นยนต์อุตสาหกรรม การควบคุมเบื้องต้นผ่าน Teach Pendant และการกู้คืนระบบ
+                            </p>
+                            <ul class="space-y-2.5 text-sm text-slate-700">
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check-circle text-delta-blue mt-1 text-xs shrink-0"></i>
+                                    <span><strong>บทนำ Robot & ความปลอดภัย:</strong> โครงสร้าง, ข้อควรระวัง, โหมด Teach/Auto และสาธิตความปลอดภัยใน Robot Cell</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check-circle text-delta-blue mt-1 text-xs shrink-0"></i>
+                                    <span><strong>การใช้งาน Robot เบื้องต้น:</strong> การใช้ Teach Pendant, Servo ON/OFF, Jog และ Speed Override</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check-circle text-delta-blue mt-1 text-xs shrink-0"></i>
+                                    <span><strong>Home / Origin & พื้นฐาน Teach:</strong> แนวคิด Safe Point และทดลองสั่ง Home กลับตำแหน่งปลอดภัย</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check-circle text-delta-blue mt-1 text-xs shrink-0"></i>
+                                    <span><strong>Alarm & การ Recovery:</strong> วิธี Reset Alarm ที่พบบ่อยและจำลองสถานการณ์ Recovery หน้างาน</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                            <span class="text-slate-500">ท้ายวัน: สอบปฏิบัติ Robot + ข้อสอบ 10 ข้อ</span>
+                            <button onclick="openSyllabusTab('day2')" class="text-delta-blue font-bold hover:underline">ดูตารางเวลา →</button>
+                        </div>
+                    </div>
+
+                    <!-- DAY 3 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-card border border-slate-200 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute top-0 left-0 right-0 h-2 bg-delta-green"></div>
+                        <div>
+                            <div class="flex items-center justify-between mb-3 pt-1">
+                                <span class="px-3 py-1 rounded-lg bg-delta-green text-white font-inter font-bold text-xs">DAY 3 | INTEGRATED & PM</span>
+                                <span class="text-xs font-semibold text-slate-500">08:30 – 15:30/16:00 น.</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-slate-900 mb-2">
+                                ระบบเครื่องจักร (Operation + PM + Troubleshooting)
+                            </h3>
+                            <p class="text-xs text-slate-500 mb-4">
+                                การประยุกต์ใช้ระบบอัตโนมัติร่วมกัน การอ่าน Wiring Diagram การบำรุงรักษาเชิงรุก และเวิร์กชอปแก้ไขปัญหาเครื่องจักร
+                            </p>
+                            <ul class="space-y-2.5 text-sm text-slate-700">
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check-circle text-delta-green mt-1 text-xs shrink-0"></i>
+                                    <span><strong>ความปลอดภัยโรงงาน & อุปกรณ์เครื่องจักร:</strong> PPE, 5ส, Breaker, Fuse, Relay, Contactor, Sensor & Terminal</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check-circle text-delta-green mt-1 text-xs shrink-0"></i>
+                                    <span><strong>การอ่าน Wiring Diagram & Check list:</strong> ฝึกอ่านวงจรไฟฟ้าและตรวจสอบอุปกรณ์ตู้คอนโทรลก่อนเริ่มงาน</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check-circle text-delta-green mt-1 text-xs shrink-0"></i>
+                                    <span><strong>Troubleshooting & Workshop:</strong> จำลองปัญหาเครื่องจักรและฝึกทำงานกลุ่มค้นหา/แก้ไขปัญหาตามกรณีศึกษา</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check-circle text-delta-green mt-1 text-xs shrink-0"></i>
+                                    <span><strong>ประเมินผลรับเกียรติบัตร:</strong> แบบทดสอบ 10 ข้อและประเมินภาคปฏิบัติ (เกณฑ์ผ่าน 80% ขึ้นไป)</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                            <span class="text-slate-500">สรุปผล & พิธีมอบใบประกาศนียบัตร</span>
+                            <button onclick="openSyllabusTab('day3')" class="text-delta-green font-bold hover:underline">ดูตารางเวลา →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Detailed Timetable -->
+                <div id="detailed-timetable-box" class="bg-white rounded-2xl border border-slate-200 shadow-card overflow-hidden">
+                    <div class="bg-slate-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-table-list text-delta-cyan"></i>
+                            <span class="font-bold text-sm sm:text-base">ตารางกำหนดการฝึกอบรมรายชั่วโมง (Detailed Training Schedule)</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-slate-800 p-1 rounded-xl">
+                            <button onclick="selectTimetableDay('day1')" id="tab-day1" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-delta-blue text-white transition">วันที่ 1 (PLC & HMI)</button>
+                            <button onclick="selectTimetableDay('day2')" id="tab-day2" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">วันที่ 2 (Robot)</button>
+                            <button onclick="selectTimetableDay('day3')" id="tab-day3" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">วันที่ 3 (ระบบเครื่องจักร)</button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="bg-slate-100 border-b border-slate-200 text-xs font-bold text-slate-700">
+                                    <th class="py-3 px-4 w-36">เวลา</th>
+                                    <th class="py-3 px-4 w-64">หัวข้อการอบรม</th>
+                                    <th class="py-3 px-4">รายละเอียดเนื้อหา</th>
+                                    <th class="py-3 px-4 w-64">กิจกรรม</th>
+                                </tr>
+                            </thead>
+                            <tbody id="timetable-tbody" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: สิทธิประโยชน์ -->
+        <section id="benefits" class="py-14 bg-white border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-delta-green/10 text-delta-green text-xs font-bold mb-2">
+                        <span class="w-2 h-2 rounded-full bg-delta-green"></span>
+                        <span>4. สิทธิประโยชน์สำหรับผู้เข้าร่วมอบรม</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                        สิ่งที่นักศึกษาและสถาบันการศึกษาจะได้รับจากโครงการ
+                    </h2>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="rounded-2xl p-6 bg-slate-50 border border-slate-200 hover:border-delta-blue transition shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-delta-navy text-white flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900 mb-2">ใบประกาศนียบัตรรับรอง (Certificate)</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            มอบให้ผู้ที่ผ่านเกณฑ์การประเมิน <strong class="text-delta-navy">80% ขึ้นไป</strong> (ทั้งภาคข้อเขียนและภาคปฏิบัติ) เพื่อรับรองความรู้และประสบการณ์สำหรับต่อยอดอาชีพในอนาคต
+                        </p>
+                    </div>
+
+                    <div class="rounded-2xl p-6 bg-slate-50 border border-slate-200 hover:border-delta-green transition shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-delta-green text-white flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900 mb-2">โอกาสก้าวสู่สายอาชีพกับเดลต้า</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            เปิดโอกาสในการพิจารณาร่วมงานกับ บมจ. เดลต้า อีเลคทรอนิคส์ (ประเทศไทย) ในตำแหน่ง <strong class="text-delta-green">ช่างไฟฟ้า</strong> และ <strong class="text-delta-green">ช่างเครื่อง</strong>
+                        </p>
+                    </div>
+
+                    <div class="rounded-2xl p-6 bg-slate-50 border border-slate-200 hover:border-delta-blue transition shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-delta-blue text-white flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-utensils"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900 mb-2">การดูแลตลอดการอบรม</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            เดลต้าสนับสนุน <strong class="text-delta-blue">อาหารกลางวันและอาหารว่างฟรี</strong> ตลอดทั้ง 3 วันของการฝึกอบรม พร้อมอุปกรณ์ชุดฝึกปฏิบัติครบครันโดยไม่มีค่าใช้จ่าย
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: ตารางอบรมที่ว่าง & อัปเดตสถานะล่าสุดแบบเรียลไทม์ -->
+        <section id="available-schedule" class="py-16 bg-delta-bg border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-6 gap-4">
+                    <div>
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-orange-100 text-orange-800 border border-orange-300 text-xs font-bold mb-2">
+                            <span class="w-2.5 h-2.5 rounded-sm bg-orange-400"></span>
+                            <span>ตารางฝึกอบรมประจำปี พ.ศ. 2570 (DET Calendar 2027 • รอบ Vocational)</span>
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                            ตารางอบรมที่ว่างและสถานะการจองของแต่ละวิทยาลัย
+                        </h2>
+                        <p class="text-slate-600 text-sm mt-1">
+                            เลือกรอบอบรมที่ว่าง (รับจำนวนจำกัด <strong>รอบละ 12 คน</strong>) ระบบจะแสดงอัปเดตสถานะการจองและการยืนยันสิทธิ์ของแต่ละวิทยาลัยทันที
+                        </p>
+                    </div>
+
+                    <!-- Filters: Status + Quarter -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="quarter-filter" onchange="renderSlots()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-delta-blue">
+                            <option value="all">ทุกเดือน (ม.ค. – พ.ย. 2570)</option>
+                            <option value="Q1">ไตรมาส 1 (ม.ค. – มี.ค. 2570)</option>
+                            <option value="Q2">ไตรมาส 2 (เม.ย. – มิ.ย. 2570)</option>
+                            <option value="Q3">ไตรมาส 3 (ก.ค. – ก.ย. 2570)</option>
+                            <option value="Q4">ไตรมาส 4 (ต.ค. – ธ.ค. 2570)</option>
+                        </select>
+
+                        <div class="flex items-center gap-1 bg-white p-1 rounded-xl border border-slate-200 shadow-sm flex-wrap">
+                            <button onclick="filterSlots('all')" id="filter-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-delta-navy text-white transition">
+                                ทั้งหมด
+                            </button>
+                            <button onclick="filterSlots('available')" id="filter-available" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-delta-green"></span>
+                                <span>ว่าง (<span id="public-count-avail">0</span>)</span>
+                            </button>
+                            <button onclick="filterSlots('pending')" id="filter-pending" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                                <span>รอแอดมินยืนยัน (<span id="public-count-pending">0</span>)</span>
+                            </button>
+                            <button onclick="filterSlots('confirmed')" id="filter-confirmed" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-delta-blue"></span>
+                                <span>ยืนยันแล้ว (<span id="public-count-confirmed">0</span>)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Latest Booking Confirmation Banner -->
+                <div id="latest-booking-banner" class="hidden mb-6 bg-white border-2 border-amber-400 rounded-2xl p-5 sm:p-6 shadow-soft">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-400 text-slate-900 flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-hourglass-half"></i>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300">
+                                        สถานะ: รอแอดมินยืนยัน (ภายใน 3–5 วันทำการ)
+                                    </span>
+                                    <span id="banner-booking-id" class="text-xs font-inter font-bold text-delta-navy">REF: #DET-2570-00</span>
+                                    <span id="banner-sheet-status" class="text-xs font-semibold text-delta-green">
+                                        <i class="fa-solid fa-envelope-circle-check"></i> ส่งคำขอและแจ้งเตือนแอดมินทางอีเมลแล้ว
+                                    </span>
+                                </div>
+                                <h4 class="font-extrabold text-slate-900 text-base sm:text-lg mt-1" id="banner-college-name">วิทยาลัย...</h4>
+                                <p class="text-sm text-slate-600 mt-0.5">
+                                    รอบอบรม: <strong id="banner-slot-date" class="text-delta-blue">...</strong> • กรุณารอแอดมินตรวจสอบและยืนยันสิทธิ์กลับทางอีเมล / โทรศัพท์ / LINE
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live College Booking Status Summary Board -->
+                <div id="public-status-board" class="mb-8 bg-white rounded-2xl border border-slate-200 shadow-card p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-delta-blue animate-pulse"></span>
+                            <h3 class="font-extrabold text-sm sm:text-base text-slate-900">
+                                อัปเดตสถานะการจองของแต่ละวิทยาลัย (Live Booking Status)
+                            </h3>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs text-slate-500">ซิงก์อัตโนมัติทุก 15 วินาที</span>
+                            <button onclick="syncFromGoogleSheet(true)" class="text-xs font-bold text-delta-blue hover:underline flex items-center gap-1">
+                                <i class="fa-solid fa-rotate"></i> รีเฟรชสถานะ
+                            </button>
+                        </div>
+                    </div>
+                    <div id="public-status-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Training Schedule Cards Grid -->
+                <div id="slots-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Populated via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: ติดต่อผู้ประสานงาน -->
+        <section id="contact-footer" class="py-14 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
+                    <div class="h-1.5 w-full delta-ci-bar absolute top-0 left-0"></div>
+                    <div class="grid lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 space-y-4">
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-delta-blue/25 text-delta-cyan text-xs font-bold">
+                                <i class="fa-solid fa-headset"></i>
+                                <span>ติดต่อสอบถามเพิ่มเติม & ประสานงานโครงการ</span>
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold">
+                                ศูนย์พัฒนาทักษะอุตสาหกรรมด้านเทคโนโลยีและระบบอัตโนมัติ
+                            </h2>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                                บริษัท เดลต้า อีเลคทรอนิคส์ (ประเทศไทย) จำกัด (มหาชน) — BP5 (DET8)<br>
+                                นิคมอุตสาหกรรมบางปู ต.แพรกษา อ.เมืองสมุทรปราการ จ.สมุทรปราการ 10280
+                            </p>
+
+                            <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                                <div class="bg-slate-800/90 border border-slate-700 p-4 rounded-2xl">
+                                    <div class="text-xs text-delta-cyan font-bold uppercase">ผู้ประสานงานโครงการ (Project Coordinator)</div>
+                                    <div class="text-base font-bold text-white mt-1">คุณณัฎฐณิชา</div>
+                                    <div class="text-xs text-slate-400 mt-0.5">หน่วยงานทรัพยากรบุคคล</div>
+                                </div>
+                                <div class="bg-slate-800/90 border border-slate-700 p-4 rounded-2xl space-y-1.5 text-sm">
+                                    <div class="flex items-center gap-2.5 text-slate-200">
+                                        <i class="fa-solid fa-phone text-delta-green"></i>
+                                        <span>02-781-9600 ต่อ 8449</span>
+                                    </div>
+                                    <div class="flex items-center gap-2.5 text-slate-200">
+                                        <i class="fa-solid fa-mobile-screen-button text-delta-cyan"></i>
+                                        <span>080-769-8488</span>
+                                    </div>
+                                    <div class="flex items-center gap-2.5 text-slate-200">
+                                        <i class="fa-solid fa-envelope text-amber-400"></i>
+                                        <a href="mailto:natboonl@deltaww.com" class="hover:underline font-inter">natboonl@deltaww.com</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 bg-white text-slate-900 rounded-2xl p-6 space-y-4">
+                            <h3 class="font-extrabold text-lg text-delta-navy flex items-center gap-2">
+                                <i class="fa-solid fa-circle-info text-delta-blue"></i>
+                                <span>ข้อแนะนำสำหรับวิทยาลัยที่จองอบรม</span>
+                            </h3>
+                            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600">
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-delta-green mt-1"></i>
+                                    <span>รับนักศึกษา <strong>ปวส. ชั้นปีที่ 1 - 2 รอบละ 12 คน</strong> (ชั้นปีที่ 2 จะพิจารณาเป็นพิเศษ สาขาไฟฟ้ากำลัง, อิเล็กทรอนิกส์, แมคคาทรอนิคส์)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-delta-green mt-1"></i>
+                                    <span>แอดมินจะตรวจสอบตารางและติดต่อกลับเพื่อยืนยันสิทธิ์ภายใน <strong>3–5 วันทำการ</strong></span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-delta-green mt-1"></i>
+                                    <span>เดลต้าสนับสนุนอาหารกลางวันและอาหารว่างตลอดการอบรม (สถานศึกษาเดินทางมาเอง ณ เดลต้า BP5 (DET8))</span>
+                                </li>
+                            </ul>
+                            <a href="https://maps.google.com/?q=Delta+Electronics+Plant+8+Bangpoo" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-delta-navy hover:bg-delta-dark text-white text-sm font-bold flex items-center justify-center gap-2 transition">
+                                <i class="fa-solid fa-map-location-dot text-delta-cyan"></i>
+                                <span>เปิดแผนที่ Google Maps (เดลต้า BP5 (DET8) บางปู)</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- ADMIN DASHBOARD VIEW (PROTECTED BY MASTER ADMIN / ADMIN LOGIN)        -->
+    <!-- ===================================================================== -->
+    <section id="admin-view-container" class="hidden py-10 min-h-[85vh] bg-delta-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <!-- Admin Header Banner -->
+            <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-7 shadow-lg relative overflow-hidden">
+                <div class="h-1.5 w-full delta-ci-bar absolute top-0 left-0"></div>
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-1">
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap mb-1.5">
+                            <span class="px-3 py-0.5 rounded-full bg-delta-blue/25 text-delta-cyan text-xs font-bold">
+                                DELTA x OVEC ADMIN CONSOLE
+                            </span>
+                            <span id="admin-welcome-role" class="px-3 py-0.5 rounded-full bg-delta-green text-white text-xs font-bold">
+                                Master Admin
+                            </span>
+                        </div>
+                        <h1 class="text-xl sm:text-2xl font-extrabold">
+                            ระบบจัดการตารางอบรมและการยืนยันสิทธิ์วิทยาลัย (พ.ศ. 2570)
+                        </h1>
+                        <p class="text-slate-300 text-xs sm:text-sm mt-1">
+                            ตรวจสอบคำขอจองจากวิทยาลัย กดยืนยัน/แก้ไขข้อมูล/ยกเลิกสิทธิ์ เชื่อมต่อ Google Sheet และอัปเดตสถานะขึ้นหน้าแรกทันที
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2.5 flex-wrap">
+                        <a href="https://docs.google.com/spreadsheets/d/1QLVEyUFuAg4fm1jzH0-ozRPlkO0Z93MAk95ZjIExKW8/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="bg-delta-green hover:bg-delta-greenDark text-white font-semibold text-xs px-4 py-2.5 rounded-xl transition flex items-center gap-2">
+                            <i class="fa-solid fa-table"></i>
+                            <span>เปิด Google Sheet</span>
+                        </a>
+                        <button onclick="switchViewMode('college')" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-xs px-4 py-2.5 rounded-xl transition flex items-center gap-2">
+                            <i class="fa-solid fa-eye"></i>
+                            <span>ดูหน้าเว็บไซต์หลัก</span>
+                        </button>
+                        <button onclick="logoutAdmin()" class="bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs px-4 py-2.5 rounded-xl transition flex items-center gap-2">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span>ออกจากระบบ</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin KPI Summary Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="text-xs font-semibold text-slate-500">รอบอบรมทั้งหมด (ปี 2570)</div>
+                    <div class="text-2xl font-extrabold text-slate-900 mt-1 font-inter" id="admin-stat-total">22</div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="text-xs font-semibold text-delta-green">รอบอบรมที่ว่าง (Available)</div>
+                    <div class="text-2xl font-extrabold text-delta-green mt-1 font-inter" id="admin-stat-avail">22</div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-amber-300 bg-amber-50/50 shadow-sm">
+                    <div class="text-xs font-bold text-amber-800">รอแอดมินยืนยัน (SLA 3–5 วัน)</div>
+                    <div class="text-2xl font-extrabold text-amber-600 mt-1 font-inter" id="admin-stat-pending">0</div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="text-xs font-semibold text-delta-navy">ยืนยันสิทธิ์แล้ว (Confirmed)</div>
+                    <div class="text-2xl font-extrabold text-delta-navy mt-1 font-inter" id="admin-stat-confirmed">0</div>
+                </div>
+            </div>
+
+            <!-- Admin Navigation Tabs -->
+            <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
+                <button onclick="switchAdminTab('bookings')" id="admintab-bookings" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-delta-navy text-white shadow-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>รายการจองและตารางอบรม (Bookings & Slots)</span>
+                </button>
+                <button onclick="switchAdminTab('gsheet')" id="admintab-gsheet" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition flex items-center gap-2">
+                    <i class="fa-solid fa-table text-delta-green"></i>
+                    <span>เชื่อมต่อ Google Sheet & Export CSV</span>
+                </button>
+                <button onclick="switchAdminTab('accounts')" id="admintab-accounts" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition flex items-center gap-2">
+                    <i class="fa-solid fa-users-gear text-delta-blue"></i>
+                    <span>จัดการบัญชีแอดมิน (Master Admin)</span>
+                </button>
+            </div>
+
+            <!-- TAB 1: BOOKINGS & SCHEDULE MANAGEMENT -->
+            <div id="admin-panel-bookings" class="space-y-6">
+                <!-- Master Admin Add New Slot Bar -->
+                <div id="master-add-slot-bar" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+                                <i class="fa-solid fa-plus-circle text-delta-green"></i>
+                                <span>เพิ่มรอบตารางอบรมใหม่ (เฉพาะ Master Admin)</span>
+                            </h3>
+                            <p class="text-xs text-slate-500">เพิ่มรอบวันที่อบรมเพิ่มเติมลงในตารางอบรมที่ว่าง (รอบละ 12 คน)</p>
+                        </div>
+                        <form onsubmit="handleAddSlot(event)" class="flex flex-wrap items-center gap-2">
+                            <input type="text" id="new-slot-round" required placeholder="เช่น รอบที่ 23" class="px-3 py-2 rounded-xl border border-slate-300 text-xs w-28">
+                            <input type="text" id="new-slot-date" required placeholder="วันที่ เช่น 15 – 17 ธันวาคม 2570" class="px-3 py-2 rounded-xl border border-slate-300 text-xs w-56">
+                            <select id="new-slot-quarter" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                                <option value="Q1">Q1 (ม.ค.-มี.ค.)</option>
+                                <option value="Q2">Q2 (เม.ย.-มิ.ย.)</option>
+                                <option value="Q3">Q3 (ก.ค.-ก.ย.)</option>
+                                <option value="Q4" selected>Q4 (ต.ค.-ธ.ค.)</option>
+                            </select>
+                            <button type="submit" class="px-4 py-2 rounded-xl bg-delta-green hover:bg-delta-greenDark text-white text-xs font-bold transition">
+                                + เพิ่มรอบอบรม
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Bookings Table -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-card overflow-hidden">
+                    <div class="p-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h3 class="font-bold text-base sm:text-lg text-slate-900">รายการตารางอบรมและคำขอจองจากวิทยาลัย</h3>
+                            <p class="text-xs text-slate-500">กด "ยืนยันสิทธิ์" เพื่ออนุมัติคำขอจอง หรือ "แก้ไข/อัปเดต" เพื่อแก้ไขข้อมูล สถานะจะอัปเดตบนหน้าแรกทันที</p>
+                        </div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <button onclick="syncFromGoogleSheet(true)" class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-delta-blue border border-blue-200 text-xs font-bold flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-rotate"></i>
+                                <span>ดึงข้อมูลล่าสุดจาก Sheet</span>
+                            </button>
+                            <button id="btn-reset-all-slots" onclick="resetAllSlotsToClean()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-broom"></i>
+                                <span>ล้างข้อมูลการจองทั้งหมด (Reset)</span>
+                            </button>
+                            <button onclick="exportBookingsCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-delta-green border border-emerald-200 text-xs font-bold flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-file-excel"></i>
+                                <span>ดาวน์โหลด CSV</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600">
+                                    <th class="py-3.5 px-4">รอบ / วันที่อบรม (2570)</th>
+                                    <th class="py-3.5 px-4">วิทยาลัย & จังหวัด</th>
+                                    <th class="py-3.5 px-4">สาขา / จำนวน (สูงสุด 12)</th>
+                                    <th class="py-3.5 px-4">อาจารย์ผู้ประสานงาน & ช่องทางติดต่อ</th>
+                                    <th class="py-3.5 px-4">สถานะ (Status)</th>
+                                    <th class="py-3.5 px-4 text-right">การจัดการ (Admin Action)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-bookings-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: GOOGLE SHEETS INTEGRATION PANEL -->
+            <div id="admin-panel-gsheet" class="hidden space-y-6">
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-card space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-100 text-delta-green flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-table"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-lg text-slate-900">เชื่อมต่อฐานข้อมูล Google Sheets & การแจ้งเตือนอีเมลอัตโนมัติ</h3>
+                            <p class="text-xs text-slate-500">ระบบแจ้งเตือนไปยัง natboonl@deltaww.com และ Siwanat.Loet@deltaww.com ทันทีที่มีการจองใหม่</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-2">
+                        <label class="block text-xs font-bold text-slate-700">
+                            Google Apps Script Web App URL:
+                        </label>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input type="url" id="gsheet-webhook-url" placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+                                class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-inter focus:outline-none focus:ring-2 focus:ring-delta-green">
+                            <button onclick="saveGoogleSheetUrl()" class="px-5 py-2.5 rounded-xl bg-delta-green hover:bg-delta-greenDark text-white text-xs font-bold transition shrink-0">
+                                บันทึก URL เชื่อมต่อ
+                            </button>
+                        </div>
+                        <div id="gsheet-connection-status" class="text-xs font-medium text-delta-green flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-delta-green"></span>
+                            <span>เชื่อมต่อ Google Apps Script URL เรียบร้อยแล้ว</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-3">
+                        <a href="https://docs.google.com/spreadsheets/d/1QLVEyUFuAg4fm1jzH0-ozRPlkO0Z93MAk95ZjIExKW8/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-delta-green hover:bg-delta-greenDark text-white text-xs font-bold flex items-center gap-2 transition">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            <span>เปิดดู Google Sheet ปลายทาง</span>
+                        </a>
+                        <button onclick="syncAllToGoogleSheet()" class="px-4 py-2.5 rounded-xl bg-delta-blue hover:bg-delta-navy text-white text-xs font-bold flex items-center gap-2 transition">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span>ซิงก์ข้อมูลการจองทั้งหมดเข้า Google Sheet ทันที</span>
+                        </button>
+                        <button onclick="exportBookingsCSV()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-2 transition">
+                            <i class="fa-solid fa-download"></i>
+                            <span>Export ไฟล์ .CSV</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: ADMIN ACCOUNT MANAGEMENT -->
+            <div id="admin-panel-accounts" class="hidden space-y-6">
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-card">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-100">
+                        <div>
+                            <h3 class="font-extrabold text-lg text-slate-900">จัดการบัญชีผู้ดูแลระบบ (Admin & Master Admin Accounts)</h3>
+                            <p class="text-xs text-slate-500">เฉพาะ <strong>Master Admin</strong> เท่านั้นที่สามารถเพิ่มหรือแก้ไขบัญชีผู้ดูแลระบบได้</p>
+                        </div>
+                        <span id="master-privilege-badge" class="px-3 py-1 rounded-full bg-emerald-100 text-delta-green text-xs font-bold">
+                            <i class="fa-solid fa-shield-check mr-1"></i> สิทธิ์ Master Admin: เปิดใช้งาน
+                        </span>
+                    </div>
+
+                    <form id="add-admin-form" onsubmit="handleAddAdminAccount(event)" class="mt-5 p-4 rounded-2xl bg-slate-50 border border-slate-200 grid sm:grid-cols-5 gap-3 items-end">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Username *</label>
+                            <input type="text" id="new-admin-user" required placeholder="เช่น Delta.Staff01" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-inter">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Password *</label>
+                            <input type="text" id="new-admin-pass" required placeholder="กำหนดรหัสผ่าน" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-inter">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">ชื่อผู้ดูแล (Display Name) *</label>
+                            <input type="text" id="new-admin-name" required placeholder="เช่น คุณสมหญิง (HR)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">ระดับสิทธิ์ (Role)</label>
+                            <select id="new-admin-role" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white font-semibold">
+                                <option value="Staff Admin">Staff Admin (อนุมัติการจอง)</option>
+                                <option value="Master Admin">Master Admin (สิทธิ์เต็ม)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <button type="submit" class="w-full py-2 px-4 rounded-xl bg-delta-navy hover:bg-delta-dark text-white text-xs font-bold transition">
+                                + เพิ่มบัญชีแอดมิน
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="mt-6 overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600">
+                                    <th class="py-3 px-4">Username</th>
+                                    <th class="py-3 px-4">ชื่อผู้ดูแล (Display Name)</th>
+                                    <th class="py-3 px-4">ระดับสิทธิ์ (Role)</th>
+                                    <th class="py-3 px-4">ประเภทบัญชี</th>
+                                    <th class="py-3 px-4 text-right">จัดการ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-accounts-tbody" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="flex items-center gap-3">
+                <span class="font-inter font-bold text-white">DELTA ELECTRONICS (THAILAND) PCL.</span>
+                <span>×</span>
+                <span class="text-slate-300 font-semibold">สำนักงานคณะกรรมการการอาชีวศึกษา (สอศ.)</span>
+            </div>
+            <div>
+                © 2026–2027 Vocational Industry Skills in Technology & Automation by Delta Thailand
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- ADMIN LOGIN MODAL                                                     -->
+    <!-- ===================================================================== -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm transition-opacity" onclick="closeAdminLoginModal()"></div>
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative w-full max-w-md rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden">
+                <div class="h-1.5 w-full delta-ci-bar"></div>
+                <div class="p-6 sm:p-8">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-delta-navy text-white flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-user-shield"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-extrabold text-slate-900">เข้าสู่ระบบผู้ดูแล (Admin Login)</h3>
+                                <p class="text-xs text-slate-500">Delta x OVEC Automation Training Portal</p>
+                            </div>
+                        </div>
+                        <button onclick="closeAdminLoginModal()" class="text-slate-400 hover:text-slate-700">
+                            <i class="fa-solid fa-xmark text-lg"></i>
+                        </button>
+                    </div>
+
+                    <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">ชื่อผู้ใช้งาน (Username)</label>
+                            <input type="text" id="login-username" required autocomplete="username" placeholder="กรอก Username"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-inter focus:outline-none focus:ring-2 focus:ring-delta-blue">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">รหัสผ่าน (Password)</label>
+                            <input type="password" id="login-password" required autocomplete="current-password" placeholder="กรอก Password"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-inter focus:outline-none focus:ring-2 focus:ring-delta-blue">
+                        </div>
+
+                        <div id="login-error-msg" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+                            <i class="fa-solid fa-circle-exclamation mr-1"></i>
+                            <span>ชื่อผู้ใช้งานหรือรหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง</span>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 px-4 rounded-xl bg-delta-navy hover:bg-delta-dark text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                            <span>เข้าสู่ระบบจัดการ</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- COLLEGE BOOKING MODAL (เพิ่มช่องกรอก LINE ID และแจ้งสถานะรอแอดมินยืนยัน) -->
+    <!-- ===================================================================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm transition-opacity" onclick="closeBookingModal()"></div>
+
+        <div class="flex min-h-full items-center justify-center p-4 sm:p-0">
+            <div class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-2xl border border-slate-200">
+                <div class="h-1.5 w-full delta-ci-bar"></div>
+                <div class="hero-delta-gradient px-6 py-4 text-white flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-delta-cyan">ลงทะเบียนจองตารางอบรม (จำกัดรอบละ 12 คน • ฟรีตลอดโครงการ)</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold mt-0.5" id="modal-slot-title">รอบที่ 1: 13 – 15 มกราคม 2570</h3>
+                    </div>
+                    <button onclick="closeBookingModal()" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div class="bg-amber-50 border-b border-amber-200 px-6 py-3 flex items-center gap-3 text-xs text-amber-900">
+                    <i class="fa-solid fa-hourglass-half text-amber-600 text-base shrink-0"></i>
+                    <span>
+                        เมื่อส่งคำขอจอง สถานะจะขึ้นเป็น <strong>"รอแอดมินยืนยัน"</strong> และระบบจะส่งอีเมลแจ้งผู้ประสานงานโครงการทันที เพื่อตรวจสอบและยืนยันสิทธิ์กลับภายใน <strong>3–5 วันทำการ</strong>
+                    </span>
+                </div>
+
+                <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="p-6 space-y-4">
+                    <input type="hidden" id="booking-slot-id">
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">
+                                ชื่อวิทยาลัย / สถานศึกษา <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="text" id="input-college" required placeholder="เช่น วิทยาลัยเทคนิคสมุทรปราการ"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-delta-blue">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">
+                                จังหวัด <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="text" id="input-province" required placeholder="เช่น สมุทรปราการ / ชลบุรี / กรุงเทพฯ"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-delta-blue">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">
+                                สาขาวิชาที่เปิดรับ (ปวส.) <span class="text-rose-500">*</span>
+                            </label>
+                            <select id="input-major" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-delta-blue">
+                                <option value="เทคโนโลยีไฟฟ้ากำลัง">เทคโนโลยีไฟฟ้ากำลัง</option>
+                                <option value="อิเล็กทรอนิกส์">อิเล็กทรอนิกส์</option>
+                                <option value="แมคคาทรอนิคส์">แมคคาทรอนิคส์</option>
+                                <option value="ผสมหลายสาขา (ไฟฟ้ากำลัง / อิเล็กทรอนิกส์ / แมคคาทรอนิคส์)">ผสมหลายสาขา (ไฟฟ้ากำลัง / อิเล็กทรอนิกส์ / แมคคาทรอนิคส์)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">
+                                ระดับชั้นนักศึกษา ปวส. <span class="text-rose-500">*</span>
+                            </label>
+                            <select id="input-year-level" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-delta-blue">
+                                <option value="ปวส. ชั้นปีที่ 2 (กลุ่มเป้าหมายหลัก)">ปวส. ชั้นปีที่ 2 (กลุ่มเป้าหมายหลัก)</option>
+                                <option value="ปวส. ชั้นปีที่ 1 (ยื่นพิจารณา)">ปวส. ชั้นปีที่ 1 (ยื่นพิจารณา)</option>
+                                <option value="ปวส. ชั้นปีที่ 1 และ 2">ปวส. ชั้นปีที่ 1 และ 2</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">
+                                จำนวนนักศึกษา (สูงสุด 12 คน/รอบ) <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="number" id="input-students" min="10" max="12" value="12" required
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-delta-blue">
+                            <span class="text-[11px] text-delta-navy font-medium">* จำกัดไม่เกิน 12 คนต่อรอบ</span>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">
+                                จำนวนอาจารย์ผู้ควบคุม (ท่าน) <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="number" id="input-teachers" min="1" max="4" value="1" required
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-delta-blue">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">
+                                ชื่อ-นามสกุล อาจารย์ผู้ประสานงาน <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="text" id="input-coordinator" required placeholder="เช่น อ.สมชาย ใจดี (หัวหน้าแผนกฯ)"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-delta-blue">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">
+                                เบอร์โทรศัพท์ติดต่อ <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="tel" id="input-phone" required placeholder="08X-XXX-XXXX"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-delta-blue">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">
+                                ช่องทางติดต่อผ่าน LINE (LINE ID / เบอร์โทรที่ผูกไลน์) <span class="text-rose-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-3 flex items-center text-[#06C755]">
+                                    <i class="fa-brands fa-line text-base"></i>
+                                </span>
+                                <input type="text" id="input-line" required placeholder="เช่น line_teacher01 หรือ 08XXXXXXXX"
+                                    class="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-inter focus:outline-none focus:ring-2 focus:ring-[#06C755]">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">
+                                อีเมลอาจารย์ผู้ประสานงาน <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="email" id="input-email" required placeholder="coordinator@college.ac.th"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-inter focus:outline-none focus:ring-2 focus:ring-delta-blue">
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">
+                                หมายเหตุเพิ่มเติม (Optional)
+                            </label>
+                            <textarea id="input-notes" rows="2" placeholder="ระบุข้อมูลเพิ่มเติมถึงทีมผู้ประสานงานโครงการ..."
+                                class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-delta-blue"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
+                        <button type="button" onclick="closeBookingModal()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-bold hover:bg-slate-50 transition">
+                            ยกเลิก
+                        </button>
+                        <button type="submit" id="btn-submit-booking" class="px-6 py-2.5 rounded-xl bg-delta-green hover:bg-delta-greenDark text-white text-sm font-bold shadow-md transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>ส่งคำขอจอง (รอแอดมินยืนยัน)</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ADMIN EDIT / REJECT / UPDATE BOOKING MODAL                            -->
+    <!-- ===================================================================== -->
+    <div id="admin-edit-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm transition-opacity" onclick="closeAdminEditModal()"></div>
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative w-full max-w-xl rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden">
+                <div class="h-1.5 w-full delta-ci-bar"></div>
+                <div class="bg-slate-900 px-6 py-4 text-white flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-delta-cyan uppercase">Admin Control • จัดการข้อมูลหลังบ้าน</span>
+                        <h3 class="text-base sm:text-lg font-extrabold" id="edit-modal-title">จัดการข้อมูลรอบอบรม</h3>
+                    </div>
+                    <button onclick="closeAdminEditModal()" class="text-slate-400 hover:text-white">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+
+                <form onsubmit="handleAdminUpdateSubmit(event)" class="p-6 space-y-4">
+                    <input type="hidden" id="edit-slot-id">
+
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                            สถานะการอนุมัติ (Booking Status)
+                        </label>
+                        <select id="edit-status" onchange="toggleRejectReasonBox()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white focus:outline-none focus:ring-2 focus:ring-delta-blue">
+                            <option value="pending">🟡 รอแอดมินยืนยัน (Pending)</option>
+                            <option value="confirmed">🟢 ยืนยันสิทธิ์เรียบร้อยแล้ว (Confirmed)</option>
+                            <option value="rejected">🔴 ปฏิเสธ / ยกเลิกการจอง และคืนรอบว่าง (Reject & Re-open Slot)</option>
+                        </select>
+                    </div>
+
+                    <div id="reject-reason-box" class="hidden p-3.5 rounded-xl bg-rose-50 border border-rose-200 space-y-2">
+                        <label class="block text-xs font-bold text-rose-800">
+                            ระบุเหตุผลการปฏิเสธ / ยกเลิก (จะบันทึกเข้าประวัติและ Google Sheet) *
+                        </label>
+                        <input type="text" id="edit-reject-reason" placeholder="เช่น คุณสมบัติไม่ตรงตามเกณฑ์ / วิทยาลัยขอยกเลิกสิทธิ์"
+                            class="w-full px-3 py-2 rounded-xl border border-rose-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-rose-500">
+                    </div>
+
+                    <div id="edit-details-fields" class="grid sm:grid-cols-2 gap-3.5">
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">ชื่อวิทยาลัย / สถานศึกษา <span class="text-rose-500">*</span></label>
+                            <input type="text" id="edit-college" placeholder="ระบุชื่อวิทยาลัย" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">จังหวัด</label>
+                            <input type="text" id="edit-province" placeholder="เช่น สมุทรปราการ" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">สาขาวิชา (ปวส.)</label>
+                            <select id="edit-major" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                <option value="เทคโนโลยีไฟฟ้ากำลัง">เทคโนโลยีไฟฟ้ากำลัง</option>
+                                <option value="อิเล็กทรอนิกส์">อิเล็กทรอนิกส์</option>
+                                <option value="แมคคาทรอนิคส์">แมคคาทรอนิคส์</option>
+                                <option value="ผสมหลายสาขา (ไฟฟ้ากำลัง / อิเล็กทรอนิกส์ / แมคคาทรอนิคส์)">ผสมหลายสาขา</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">ระดับชั้นนักศึกษา</label>
+                            <select id="edit-year-level" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                <option value="ปวส. ชั้นปีที่ 2 (กลุ่มเป้าหมายหลัก)">ปวส. ชั้นปีที่ 2 (กลุ่มเป้าหมายหลัก)</option>
+                                <option value="ปวส. ชั้นปีที่ 1 (ยื่นพิจารณา)">ปวส. ชั้นปีที่ 1 (ยื่นพิจารณา)</option>
+                                <option value="ปวส. ชั้นปีที่ 1 และ 2">ปวส. ชั้นปีที่ 1 และ 2</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">จำนวนนักศึกษา (สูงสุด 12 คน)</label>
+                            <input type="number" id="edit-students" min="1" max="12" value="12" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">จำนวนอาจารย์ (ท่าน)</label>
+                            <input type="number" id="edit-teachers" min="0" max="5" value="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">อาจารย์ผู้ประสานงาน</label>
+                            <input type="text" id="edit-coordinator" placeholder="ชื่อ-นามสกุล อาจารย์" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">เบอร์โทรศัพท์</label>
+                            <input type="text" id="edit-phone" placeholder="08X-XXX-XXXX" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">LINE ID</label>
+                            <input type="text" id="edit-line" placeholder="LINE ID" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-inter">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">อีเมลอาจารย์ผู้ประสานงาน</label>
+                            <input type="email" id="edit-email" placeholder="coordinator@college.ac.th" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-inter">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">หมายเหตุแอดมิน (Admin Notes)</label>
+                            <input type="text" id="edit-notes" placeholder="บันทึกเพิ่มเติมสำหรับทีมงาน..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-2.5">
+                        <button type="button" onclick="closeAdminEditModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-xs sm:text-sm font-bold hover:bg-slate-50">
+                            ปิดหน้าต่าง
+                        </button>
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-delta-blue hover:bg-delta-navy text-white text-xs sm:text-sm font-bold shadow-md transition flex items-center gap-2">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            <span>อัปเดตข้อมูลหลังบ้าน</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none max-w-md">
+        <div class="bg-slate-900 text-white px-5 py-4 rounded-2xl shadow-2xl border border-slate-700 flex items-start gap-3.5">
+            <div id="toast-icon" class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-hourglass-half"></i>
+            </div>
+            <div>
+                <h5 id="toast-title" class="font-bold text-sm">ส่งคำขอจองแล้ว (รอแอดมินยืนยัน)</h5>
+                <p id="toast-message" class="text-xs text-slate-300 mt-0.5 leading-relaxed">แอดมินจะยืนยันกลับภายใน 3-5 วันทำการ</p>
+            </div>
+        </div>
+    </div>
+
+   <!-- ===================================================================== -->
+    <!-- JAVASCRIPT LOGIC                                                      -->
+    <!-- ===================================================================== -->
+    <script>
+        const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbx7AQpSF1O3ip1POSZHRwfv7yNkIiDigS9lFk37fF7KYlatSvNgMRt07Owtn99E3J6AAg/exec';
+
+        const DEFAULT_ADMINS = [
+            { username: 'Natboonl', password: 'Delta@2026', name: 'Natthanicha B. (Delta HR)', role: 'Master Admin', isDefault: true },
+            { username: 'Siwanat.Loet', password: 'Delta@2026', name: 'Siwanat L. (Delta Trainer)', role: 'Master Admin', isDefault: true },
+            { username: 'Visarut.OVEC', password: 'DeltaOVEC2026', name: 'คุณวิศรุต (OVEC)', role: 'Master Admin', isDefault: true },
+            { username: 'DET.admin1', password: 'DET.admin', name: 'DET Admin01', role: 'Master Admin', isDefault: true }
+        ];
+
+        function createCleanSlots2570() {
+            return [
+                { id: '2570-01', round: 'รอบที่ 1 (ม.ค. 2570)', dateTh: '13 – 15 มกราคม 2570', dateEn: '13 – 15 Jan 2027 (Wed–Fri)', quarter: 'Q1', status: 'available', collegeName: '', province: '', major: '', yearLevel: '', students: 0, teachers: 0, coordinator: '', phone: '', lineId: '', email: '', notes: '', refCode: '', confirmedBy: '', synced: false },
+                { id: '2570-02', round: 'รอบที่ 2 (ม.ค. 2570)', dateTh: '27 – 29 มกราคม 2570', dateEn: '27 – 29 Jan 2027 (Wed–Fri)', quarter: 'Q1', status: 'available', collegeName: '', province: '', major: '', yearLevel: '', students: 0, teachers: 0, coordinator: '', phone: '', lineId: '', email: '', notes: '', refCode: '', confirmedBy: '', synced: false },
+                { id: '2570-03', round: 'รอบที่ 3 (ก.พ. 2570)', dateTh: '10 – 12 กุมภาพันธ์ 2570', dateEn: '10 – 12 Feb 2027 (Wed–Fri)', quarter: 'Q1', status: 'available', collegeName: '', province: '', major: '', yearLevel: '', students: 0, teachers: 0, coordinator: '', phone: '', lineId: '', email: '', notes: '', refCode: '', confirmedBy: '', synced: false },
+                { id: '2570-04', round: 'รอบที่ 4 (ก.พ. 2570)', dateTh: '24 – 26 กุมภาพันธ์ 2570', dateEn: '24 – 26 Feb 2027 (Wed–Fri)', quarter: 'Q1', status: 'available', collegeName: '', province: '', major: '', yearLevel: '', students: 0, teachers: 0, coordinator: '', phone: '', lineId: '', email: '', notes: '', refCode: '', confirmedBy: '', synced: false },
+                { id: '2570-05', round: 'รอบที่ 5 (มี.ค. 2570)', dateTh: '10 – 12 มีนาคม 2570', dateEn: '10 – 12 Mar 2027 (Wed–Fri)', quarter: 'Q1', status: 'available', collegeName: '', province: '', major: '', yearLevel: '', students: 0, teachers: 0, coordinator: '', phone: '', lineId: '', email: '', notes: '', refCode: '', confirmedBy: '', synced: false },
+                { id: '2570-06', round: 'รอบที่ 6 (มี.ค. 2570)', dateTh: '24 – 26 มีนาคม 2570', dateEn: '24 – 26 Mar 2027 (Wed–Fri)', quarter: 'Q1', status: 'available', collegeName: '', province: '', major: '', yearLevel: '', students: 0, teachers: 0, coordinator: '', phone: '', lineId: '', email: '', notes: '', refCode: '', confirmedBy: '', synced: false },
+                { id: '2570-07', round: 'รอบที่ 7 (เม.ย. 2570)', dateTh: '21 – 23 เมษายน 2570', dateEn: '21 – 23 Apr 2027 (Wed–Fri)', quarter: 'Q2', status: 'available', collegeName: '', province: '', major: '', yearLevel: '', students: 0, teachers: 0, coordinator: '', phone: '', lineId: '', email: '', notes: '', refCode: '', confirmedBy: '', synced: false },
+                { id: '2570-08', round: 'รอบที่ 8 (พ.ค. 2570)', dateTh: '5 – 7 พฤษภาคม 2570', dateEn: '5 – 7 May 2027 (Wed–Fri)', quarter: 'Q2', status: 'available', collegeName: '', province: '', major: '', yearLevel: '', students: 0, teachers: 0, coordinator: '', phone: '', lineId: '', email: '', notes: '', refCode: '', confirmedBy: '', synced: false },
+                { id: '2570-09', round: 'รอบที่ 9 (พ.ค. 2570)', dateTh: '17 – 19 พฤษภาคม 2570', dateEn: '17 – 19 May 2027 (Mon–Wed)', quarter: 'Q2', status: 'available', collegeName: '', province: '', major: '', yearLevel: '', students: 0, teachers: 0, coordinator: '', phone: '', lineId: '', email: '', notes: '', refCode: '', confirmedBy: '', synced: false },
+                { id: '2570-10', round: 'รอบที่ 10 (มิ.ย. 2570)', dateTh: '31 พฤษภาคม,1 – 2 มิถุนายน 2570', dateEn: '31 May, 1 – 2 Jun 2027 (Tue–Wed)', quarter: 'Q2', status: 'available', collegeName: '', province: '', major: '', yearLevel: '', students: 0, teachers: 0, coordinator: '', phone: '', lineId: '', email: '', notes: '', refCode: '', confirmedBy: '', synced: false },
+                { id: '2570-11', round: 'รอบที่ 11 (มิ.ย. 2570)', dateTh: '14 – 16 มิถุนายน 2570', dateEn: '14 – 16 Jun 2027 (Mon–Wed)', quarter: 'Q2', status: 'available', collegeName: '', province: '', major: '', yearLevel: '', students: 0, teachers: 0, coordinator: '', phone: '', lineId: '', email: '', notes: '', refCode: '', confirmedBy: '', synced: false },
+                { id: '2570-12', round: 'รอบที่ 12 (ก.ค. 2570)', dateTh: '30 มิถุนายน, 1 – 2 กรกฎาคม 2570', dateEn: '30 June, 1 – 2 Jul 2027 (Thu–Fri)', quarter: 'Q3', status: 'available', collegeName: '', province: '', major: '', yearLevel: '', students: 0, teachers: 0, coordinator: '', phone: '', lineId: '', email: '', notes: '', refCode: '', confirmedBy: '', synced: false },
+                { id: '2570-13', round: 'รอบที่ 13 (ก.ค. 2570)', dateTh: '12 – 14 กรกฎาคม 2570', dateEn: '12 – 14 Jul 2027 (Mon–Wed)', quarter: 'Q3', status: 'available', collegeName: '', province: '', major: '', yearLevel: '', students: 0, teachers: 0, coordinator: '', phone: '', lineId: '', email: '', notes: '', refCode: '', confirmedBy: '', synced: false },
+                { id: '2570-14', round: 'รอบที่ 14 (ส.ค. 2570)', dateTh: '4 – 6 สิงหาคม 2570', dateEn: '4 – 6 Aug 2027 (Wed–Fri)', quarter: 'Q3', status: 'available', collegeName: '', province: '', major: '', yearLevel: '', students: 0, teachers: 0, coordinator: '', phone: '', lineId: '', email: '', notes: '', refCode: '', confirmedBy: '', synced: false },
+                { id: '2570-15', round: 'รอบที่ 15 (ส.ค. 2570)', dateTh: '16 – 18 สิงหาคม 2570', dateEn: '16 – 18 Aug 2027 (Mon–Wed)', quarter: 'Q3', status: 'available', collegeName: '', province: '', major: '', yearLevel: '', students: 0, teachers: 0, coordinator: '', phone: '', lineId: '', email: '', notes: '', refCode: '', confirmedBy: '', synced: false },
+                { id: '2570-16', round: 'รอบที่ 16 (ก.ย. 2570)', dateTh: '1 – 3 กันยายน 2570', dateEn: '1 – 3 Sep 2027 (Wed–Fri)', quarter: 'Q3', status: 'available', collegeName: '', province: '', major: '', yearLevel: '', students: 0, teachers: 0, coordinator: '', phone: '', lineId: '', email: '', notes: '', refCode: '', confirmedBy: '', synced: false },
+                { id: '2570-17', round: 'รอบที่ 17 (ก.ย. 2570)', dateTh: '13 – 15 กันยายน 2570', dateEn: '13 – 15 Sep 2027 (Mon–Wed)', quarter: 'Q3', status: 'available', collegeName: '', province: '', major: '', yearLevel: '', students: 0, teachers: 0, coordinator: '', phone: '', lineId: '', email: '', notes: '', refCode: '', confirmedBy: '', synced: false },
+                { id: '2570-18', round: 'รอบที่ 18 (ต.ค. 2570)', dateTh: '6 – 8 ตุลาคม 2570', dateEn: '6 – 8 Oct 2027 (Wed–Fri)', quarter: 'Q4', status: 'available', collegeName: '', province: '', major: '', yearLevel: '', students: 0, teachers: 0, coordinator: '', phone: '', lineId: '', email: '', notes: '', refCode: '', confirmedBy: '', synced: false },
+                { id: '2570-19', round: 'รอบที่ 19 (ต.ค. 2570)', dateTh: '18 – 20 ตุลาคม 2570', dateEn: '18 – 20 Oct 2027 (Mon–Wed)', quarter: 'Q4', status: 'available', collegeName: '', province: '', major: '', yearLevel: '', students: 0, teachers: 0, coordinator: '', phone: '', lineId: '', email: '', notes: '', refCode: '', confirmedBy: '', synced: false },
+                { id: '2570-20', round: 'รอบที่ 20 (พ.ย. 2570)', dateTh: '3 – 5 พฤศจิกายน 2570', dateEn: '3 – 5 Nov 2027 (Wed–Fri)', quarter: 'Q4', status: 'available', collegeName: '', province: '', major: '', yearLevel: '', students: 0, teachers: 0, coordinator: '', phone: '', lineId: '', email: '', notes: '', refCode: '', confirmedBy: '', synced: false },
+                { id: '2570-21', round: 'รอบที่ 21 (พ.ย. 2570)', dateTh: '15 – 17 พฤศจิกายน 2570', dateEn: '15 – 17 Nov 2027 (Mon–Wed)', quarter: 'Q4', status: 'available', collegeName: '', province: '', major: '', yearLevel: '', students: 0, teachers: 0, coordinator: '', phone: '', lineId: '', email: '', notes: '', refCode: '', confirmedBy: '', synced: false },
+                { id: '2570-22', round: 'รอบที่ 22 (ธ.ค. 2570)', dateTh: '30 พฤศจิกายน - 2 ธันวาคม 2570', dateEn: '30 Nov - 2 Dec 2027 (Wed–Fri)', quarter: 'Q4', status: 'available', collegeName: '', province: '', major: '', yearLevel: '', students: 0, teachers: 0, coordinator: '', phone: '', lineId: '', email: '', notes: '', refCode: '', confirmedBy: '', synced: false },
+            ];
+        }
+
+        const TIMETABLE_DATA = {
+            day1: [
+                { time: '08:30 - 08:50', topic: 'ปฐมนิเทศ', detail: 'วัตถุประสงค์การอบรม แนะนำบริษัท', activity: 'อธิบาย แนะนำ' },
+                { time: '08:50 - 09:55', topic: 'พื้นฐานระบบ PLC', detail: 'โครงสร้างส่วนประกอบ PLC, ชนิด I/O, Sensor และ Actuator, การต่อ input/output', activity: 'ระบุอุปกรณ์ภายนอกของเครื่องจักรเป็น I/O' },
+                { time: '09:55 - 10:10', topic: 'พักเบรก', detail: '-', activity: 'พักรับประทานอาหารว่าง', isBreak: true },
+                { time: '10:10 - 11:45', topic: 'การใช้งานโปรแกรม Delta PLC เบื้องต้น', detail: 'การเชื่อมต่อ PLC การสร้างโปรเจกต์ การ Monitor Online และตรวจสอบสถานะ I/O', activity: 'ตรวจสอบสถานะของ DI/DO' },
+                { time: '11:45 - 12:55', topic: 'พักกลางวัน', detail: '-', activity: 'เดลต้าสนับสนุนอาหารกลางวันฟรี', isBreak: true },
+                { time: '12:55 - 14:25', topic: 'การใช้คำสั่งพื้นฐาน Delta PLC', detail: 'การใช้คำสั่ง Bit Logic, Counter, Timer', activity: 'ตรวจสอบการทำงาน Sensor และ Actuator' },
+                { time: '14:25 - 14:40', topic: 'พักเบรก', detail: '-', activity: 'พักรับประทานอาหารว่าง', isBreak: true },
+                { time: '14:40 - 15:20', topic: 'พื้นฐานการใช้งาน Delta HMI', detail: 'หน้าจอหลัก หน้าจอ Alarm หน้าจอ Manual และสถานะ Counter', activity: 'ทดลองใช้งาน HMI: Switch, Lamp' },
+                { time: '15:20 - 15:30', topic: 'แบบทดสอบและสรุปบทเรียน', detail: 'แบบทดสอบ 10 ข้อ พร้อมถาม-ตอบ', activity: 'ตรวจสอบภาคปฏิบัติ สอบถาม' }
+            ],
+            day2: [
+                { time: '08:30 - 08:45', topic: 'ทบทวนบทเรียนของวันที่ 1', detail: 'ทบทวนแนวคิด PLC/HMI และถาม-ตอบ', activity: 'แบบฝึกทบทวนสั้น' },
+                { time: '08:45 - 09:55', topic: 'บทนำ Robot และความปลอดภัย', detail: 'หลักการทำงาน โครงสร้าง ส่วนประกอบ ข้อควรระวัง Robot, โหมด Teach/Auto', activity: 'สาธิตความปลอดภัยภายใน Robot Cell' },
+                { time: '09:55 - 10:10', topic: 'พักเบรก', detail: '-', activity: 'พักรับประทานอาหารว่าง', isBreak: true },
+                { time: '10:10 - 11:40', topic: 'พื้นฐานการใช้งาน Robot', detail: 'การใช้งาน Teach Pendant, Servo ON/OFF, Jog และ Speed Override', activity: 'ทดลอง Jog Robot ไปยังตำแหน่งปลอดภัย' },
+                { time: '11:40 - 12:50', topic: 'พักกลางวัน', detail: '-', activity: 'เดลต้าสนับสนุนอาหารกลางวันฟรี', isBreak: true },
+                { time: '12:50 - 13:20', topic: 'Home / Origin และพื้นฐานการ Teach', detail: 'ตำแหน่ง Home, Origin และแนวคิด Safe Point', activity: 'ทดลอง Home และกลับตำแหน่ง' },
+                { time: '13:20 - 14:20', topic: 'Alarm Robot และการ Recovery', detail: 'Alarm ที่พบบ่อย วิธี Reset และขั้นตอน Recovery', activity: 'จำลองสถานการณ์ Alarm ของ Robot' },
+                { time: '14:20 - 14:35', topic: 'พักเบรก', detail: '-', activity: 'พักรับประทานอาหารว่าง', isBreak: true },
+                { time: '14:35 - 15:20', topic: 'ทดสอบภาคปฏิบัติวันที่ 2', detail: 'ประเมินการใช้งาน Robot เบื้องต้น', activity: 'Servo ON, Home, Jog และ Safe Position' },
+                { time: '15:20 - 15:30', topic: 'แบบทดสอบและสรุปบทเรียน', detail: 'แบบทดสอบ 10 ข้อ พร้อมถาม-ตอบ', activity: 'ตรวจสอบภาคปฏิบัติ สอบถาม' }
+            ],
+            day3: [
+                { time: '08:30 - 08:45', topic: 'ทบทวนบทเรียนของวันที่ 1 และ 2', detail: 'ทบทวนเนื้อหา PLC, HMI, Robot', activity: 'ถามตอบเนื้อหาเดิม' },
+                { time: '08:45 - 09:20', topic: 'ระบบความปลอดภัยในโรงงาน', detail: 'ความปลอดภัย อุปกรณ์ PPE, 5ส, ป้ายสัญญาณเตือน', activity: 'สร้างวินัยเรื่องความปลอดภัย' },
+                { time: '09:20 - 09:55', topic: 'อุปกรณ์พื้นฐานในเครื่องจักร', detail: 'Breaker, Fuse, Relay, Power Supply, Magnetic Contactor, Sensor, Terminal และป้ายสายไฟ', activity: 'ระบุอุปกรณ์สำคัญในตู้ภายในตู้ควบคุม' },
+                { time: '09:55 - 10:10', topic: 'พักเบรก', detail: '-', activity: 'พักรับประทานอาหารว่าง', isBreak: true },
+                { time: '10:10 - 11:55', topic: 'การอ่าน wiring diagram', detail: 'เรียนรู้พื้นฐานของอุปกรณ์ที่เชื่อมต่อ', activity: 'ฝึกอ่าน wiring diagram' },
+                { time: '11:55 - 12:55', topic: 'พักกลางวัน', detail: '-', activity: 'เดลต้าสนับสนุนอาหารกลางวันฟรี', isBreak: true },
+                { time: '12:55 - 13:15', topic: 'การตรวจสอบปัญหาและการบำรุงรักษาเชิงรุก', detail: 'ขั้นตอนการตรวจสอบตู้คอนโทรล', activity: 'ดูรายละเอียดและปัญหาที่เกิดขึ้น' },
+                { time: '13:15 - 13:40', topic: 'การฝึกทำ Check list', detail: 'ตรวจสอบอุปกรณ์ในเครื่องจักรก่อนเริ่มทำงาน', activity: 'เช็คอุปกรณ์หรือการทำงานพื้นฐานของเครื่องจักรก่อนเริ่มทำงาน' },
+                { time: '13:40 - 13:55', topic: 'พักเบรก', detail: '-', activity: 'พักรับประทานอาหารว่าง', isBreak: true },
+                { time: '13:55 - 14:20', topic: 'ปัญหาและการแก้ไข', detail: 'จำลองปัญหาและแก้ไขตามขั้นตอน Troubleshooting', activity: 'ฝึกแก้ไขปัญหาหน้างาน' },
+                { time: '14:20 - 15:20', topic: 'Workshop จำลองปัญหาเครื่องจักร', detail: 'ค้นหา และตรวจสอบอุปกรณ์ภายในเครื่องจักรก่อนเริ่มใช้งาน', activity: 'ทำงานกลุ่มแก้ไขปัญหาตามกรณีศึกษา' },
+                { time: '15:20 - 15:30', topic: 'แบบทดสอบและสรุปบทเรียน', detail: 'แบบทดสอบ 10 ข้อ พร้อมถาม-ตอบ', activity: 'ประเมินผล เพื่อรับเกียรติบัตร (เกณฑ์ 80% ขึ้นไป)' }
+            ]
+        };
+
+        const STORAGE_KEY_SLOTS = 'delta_ovec_slots_2570_v3';
+        let currentLang = 'th';
+        let currentFilter = 'all';
+        let trainingSlots = JSON.parse(localStorage.getItem(STORAGE_KEY_SLOTS)) || createCleanSlots2570();
+        
+        let storedAdmins = JSON.parse(localStorage.getItem('delta_ovec_admins')) || [];
+        let adminAccounts = [...DEFAULT_ADMINS];
+        storedAdmins.forEach(sa => {
+            if (!adminAccounts.some(da => da.username.toLowerCase() === sa.username.toLowerCase())) {
+                adminAccounts.push(sa);
+            }
+        });
+
+        let loggedInAdmin = JSON.parse(sessionStorage.getItem('delta_ovec_session')) || null;
+        let googleSheetUrl = localStorage.getItem('delta_ovec_gsheet_url') || DEFAULT_GSHEET_URL;
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY_SLOTS, JSON.stringify(trainingSlots));
+            localStorage.setItem('delta_ovec_admins', JSON.stringify(adminAccounts));
+        }
+
+        window.addEventListener('storage', (e) => {
+            if (e.key === STORAGE_KEY_SLOTS && e.newValue) {
+                trainingSlots = JSON.parse(e.newValue);
+                renderSlots();
+                if (loggedInAdmin) updateAdminDashboard();
+            }
+        });
+
+        async function syncFromGoogleSheet(showNotify = false) {
+            if (!googleSheetUrl || !googleSheetUrl.startsWith('http')) return;
+            try {
+                const noCacheUrl = googleSheetUrl + (googleSheetUrl.includes('?') ? '&' : '?') + 't=' + new Date().getTime();
+                const res = await fetch(noCacheUrl, { cache: 'no-store' });
+                const rows = await res.json();
+
+                if (Array.isArray(rows)) {
+                    const latestBySlot = {};
+                    rows.forEach(r => {
+                        const key = String(r.slotId || r.round || '').trim();
+                        if (key) latestBySlot[key] = r;
+                    });
+
+                    trainingSlots.forEach(slot => {
+                        const r = latestBySlot[slot.id] || latestBySlot[slot.round];
+                        if (r) {
+                            const st = String(r.status || '').toLowerCase();
+                            if (st.includes('confirm') || st.includes('ยืนยันสิทธิ์แล้ว')) {
+                                slot.status = 'confirmed';
+                            } else if (st.includes('pending') || st.includes('รอแอดมินยืนยัน')) {
+                                slot.status = 'pending';
+                            } else {
+                                slot.status = 'available';
+                            }
+
+                            if (slot.status !== 'available') {
+                                slot.collegeName = r.collegeName || '';
+                                slot.province = r.province || '';
+                                slot.major = r.major || '';
+                                slot.yearLevel = r.yearLevel || '';
+                                slot.students = Number(r.students) || 0;
+                                slot.teachers = Number(r.teachers) || 0;
+                                slot.coordinator = r.coordinator || '';
+                                slot.phone = r.phone || '';
+                                slot.lineId = r.lineId || '';
+                                slot.email = r.email || '';
+                                slot.notes = r.notes || '';
+                                slot.refCode = r.refCode || '';
+                                slot.confirmedBy = r.confirmedBy || '';
+                            } else {
+                                slot.collegeName = '';
+                                slot.students = 0;
+                            }
+                        }
+                    });
+
+                    saveState();
+                    renderSlots();
+                    if (loggedInAdmin) updateAdminDashboard();
+                }
+
+                if (showNotify) {
+                    showToast('อัปเดตข้อมูลล่าสุดแล้ว', 'ดึงข้อมูลสถานะการจองจาก Google Sheet เรียบร้อยแล้ว');
+                }
+            } catch (err) {
+                console.warn('Google Sheet sync check:', err);
+            }
+        }
+
+        function selectTimetableDay(dayKey) {
+            ['day1', 'day2', 'day3'].forEach(key => {
+                const btn = document.getElementById(`tab-${key}`);
+                if (!btn) return;
+                if (key === dayKey) {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-delta-blue text-white transition';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+                }
+            });
+
+            const tbody = document.getElementById('timetable-tbody');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            TIMETABLE_DATA[dayKey].forEach(row => {
+                const tr = document.createElement('tr');
+                tr.className = row.isBreak ? 'bg-amber-50/50 text-slate-500 text-xs' : 'hover:bg-slate-50/80 transition';
+                tr.innerHTML = `
+                    <td class="py-3 px-4 font-inter font-semibold text-delta-navy whitespace-nowrap">${row.time}</td>
+                    <td class="py-3 px-4 font-bold ${row.isBreak ? 'text-amber-700' : 'text-slate-900'}">${row.topic}</td>
+                    <td class="py-3 px-4 text-slate-600">${row.detail}</td>
+                    <td class="py-3 px-4 text-slate-700 font-medium">${row.activity}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function openSyllabusTab(dayKey) {
+            selectTimetableDay(dayKey);
+            document.getElementById('detailed-timetable-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function renderPublicStatusBoard() {
+            const listEl = document.getElementById('public-status-list');
+            const bookedSlots = trainingSlots.filter(s => s.status !== 'available');
+
+            document.getElementById('public-count-avail').textContent = trainingSlots.filter(s => s.status === 'available').length;
+            document.getElementById('public-count-pending').textContent = trainingSlots.filter(s => s.status === 'pending').length;
+            document.getElementById('public-count-confirmed').textContent = trainingSlots.filter(s => s.status === 'confirmed').length;
+
+            if (bookedSlots.length === 0) {
+                listEl.innerHTML = `
+                    <div class="col-span-full text-xs text-slate-500 py-3 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200">
+                        ยังไม่มีรายการจองรอบอบรมในขณะนี้ — ทุกรอบเปิดให้ลงทะเบียนได้ตามปกติ (เลือกกดจองจากตารางด้านล่าง)
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = '';
+            bookedSlots.forEach(slot => {
+                const isConfirmed = slot.status === 'confirmed';
+                const item = document.createElement('div');
+                item.className = `p-3.5 rounded-xl border ${isConfirmed ? 'bg-blue-50/50 border-blue-200' : 'bg-amber-50/50 border-amber-200'} flex flex-col justify-between gap-2`;
+                item.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-delta-navy">${slot.round}</span>
+                        ${isConfirmed ? `
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-delta-green text-white">
+                                <i class="fa-solid fa-circle-check mr-1"></i>ยืนยันสิทธิ์แล้ว
+                            </span>
+                        ` : `
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-400 text-slate-900">
+                                <i class="fa-solid fa-hourglass-half mr-1"></i>รอแอดมินยืนยัน
+                            </span>
+                        `}
+                    </div>
+                    <div>
+                        <div class="font-extrabold text-sm text-slate-900 truncate">${slot.collegeName}</div>
+                        <div class="text-xs text-slate-600 mt-0.5">${slot.dateTh} • นศ. ${slot.students} คน</div>
+                    </div>
+                `;
+                listEl.appendChild(item);
+            });
+        }
+
+        function renderSlots() {
+            renderPublicStatusBoard();
+
+            const grid = document.getElementById('slots-grid');
+            const quarterVal = document.getElementById('quarter-filter').value;
+            grid.innerHTML = '';
+
+            const filtered = trainingSlots.filter(slot => {
+                const matchStatus = currentFilter === 'all' || slot.status === currentFilter;
+                const matchQuarter = quarterVal === 'all' || slot.quarter === quarterVal;
+                return matchStatus && matchQuarter;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-white rounded-2xl border border-dashed border-slate-300">
+                        <i class="fa-regular fa-calendar-xmark text-3xl text-slate-400 mb-2"></i>
+                        <p class="text-slate-600 font-semibold">ไม่พบตารางอบรมตามตัวกรองที่เลือก</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(slot => {
+                const isAvailable = slot.status === 'available';
+                const isPending = slot.status === 'pending';
+
+                let badgeHtml = '';
+                let cardBorderClass = 'border-slate-200 hover:border-delta-blue';
+                let actionButtonHtml = '';
+
+                if (isAvailable) {
+                    badgeHtml = `
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-delta-green border border-emerald-200">
+                            <span class="w-2 h-2 rounded-full bg-delta-green animate-pulse"></span>
+                            <span>ว่าง • รับ 12 คน</span>
+                        </span>
+                    `;
+                    actionButtonHtml = `
+                        <button onclick="openBookingModal('${slot.id}')" class="w-full py-3 px-4 rounded-xl bg-delta-green hover:bg-delta-greenDark text-white font-bold text-sm shadow-sm hover:shadow transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-calendar-plus"></i>
+                            <span>กดจองรอบอบรมนี้</span>
+                        </button>
+                    `;
+                } else if (isPending) {
+                    cardBorderClass = 'border-amber-300 bg-amber-50/25';
+                    badgeHtml = `
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300">
+                            <i class="fa-solid fa-hourglass-half text-amber-600"></i>
+                            <span>รอแอดมินยืนยัน</span>
+                        </span>
+                    `;
+                    actionButtonHtml = `
+                        <div class="w-full py-2.5 px-4 rounded-xl bg-amber-100/80 text-amber-900 font-bold text-xs text-center border border-amber-200">
+                            รอแอดมินยืนยัน (ตรวจสอบภายใน 3–5 วันทำการ)
+                        </div>
+                    `;
+                } else {
+                    cardBorderClass = 'border-delta-navy/30 bg-blue-50/20';
+                    badgeHtml = `
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-delta-navy text-white">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>ยืนยันสิทธิ์แล้ว / เต็ม</span>
+                        </span>
+                    `;
+                    actionButtonHtml = `
+                        <button disabled class="w-full py-2.5 px-4 rounded-xl bg-slate-200 text-slate-600 font-bold text-xs cursor-not-allowed">
+                            ยืนยันสิทธิ์เรียบร้อยแล้ว (${slot.students}/12 ที่นั่ง)
+                        </button>
+                    `;
+                }
+
+                const detailBox = !isAvailable ? `
+                    <div class="mt-4 p-3 rounded-xl bg-white border border-slate-200 text-xs space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-400 font-semibold">สถาบันที่จอง:</span>
+                            <span class="font-bold ${isPending ? 'text-amber-700' : 'text-delta-green'}">
+                                ${isPending ? 'สถานะ: รอแอดมินยืนยัน' : 'สถานะ: ยืนยันแล้ว'}
+                            </span>
+                        </div>
+                        <div class="font-bold text-slate-900 truncate">${slot.collegeName} (${slot.province || '-'})</div>
+                        <div class="text-slate-600 truncate">สาขา${slot.major} • นศ. ${slot.students} คน</div>
+                    </div>
+                ` : `
+                    <div class="mt-4 p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs flex items-center justify-between text-slate-600">
+                        <span><i class="fa-solid fa-users text-delta-blue mr-1.5"></i>จำนวนรับสมัคร:</span>
+                        <span class="font-bold text-delta-navy">จำกัด 12 คน / รอบ</span>
+                    </div>
+                `;
+
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-2xl p-6 border ${cardBorderClass} shadow-card transition flex flex-col justify-between relative overflow-hidden`;
+                card.innerHTML = `
+                    <div class="h-1 w-full ${isAvailable ? 'bg-delta-green' : isPending ? 'bg-amber-400' : 'bg-delta-navy'} absolute top-0 left-0"></div>
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3 pt-1">
+                            <span class="text-xs font-bold text-delta-navy bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-100">
+                                ${slot.round}
+                            </span>
+                            ${badgeHtml}
+                        </div>
+
+                        <h3 class="text-lg font-extrabold text-slate-900">
+                            ${currentLang === 'th' ? slot.dateTh : slot.dateEn}
+                        </h3>
+                        
+                        <div class="mt-2 space-y-1 text-xs text-slate-500">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-regular fa-clock text-delta-blue w-4"></i>
+                                <span>เวลา 08:30 – 15:30/16:00 น. (PLC, HMI & Robotics)</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-location-dot text-delta-green w-4"></i>
+                                <span>ศูนย์พัฒนาทักษะอุตสาหกรรมฯ เดลต้า BP5 (DET8) บางปู</span>
+                            </div>
+                        </div>
+
+                        ${detailBox}
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-slate-100">
+                        ${actionButtonHtml}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            updatePendingCounter();
+        }
+
+        function updatePendingCounter() {
+            const pendingCount = trainingSlots.filter(s => s.status === 'pending').length;
+            const badge = document.getElementById('admin-pending-badge');
+            if (pendingCount > 0) {
+                badge.textContent = pendingCount;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function openBookingModal(slotId) {
+            const slot = trainingSlots.find(s => s.id === slotId);
+            if (!slot || slot.status !== 'available') return;
+
+            document.getElementById('booking-slot-id').value = slot.id;
+            document.getElementById('modal-slot-title').textContent = `${slot.round} : ${slot.dateTh}`;
+            document.getElementById('booking-modal').classList.remove('hidden');
+        }
+
+        function handleAddSlot(event) {
+            event.preventDefault();
+            if (!loggedInAdmin || loggedInAdmin.role !== 'Master Admin') return;
+
+            const round = document.getElementById('new-slot-round').value.trim();
+            const dateTh = document.getElementById('new-slot-date').value.trim();
+            const quarter = document.getElementById('new-slot-quarter').value;
+            const newId = `2570-${Date.now()}`;
+
+            trainingSlots.push({
+                id: newId,
+                round,
+                dateTh,
+                dateEn: dateTh,
+                quarter,
+                status: 'available',
+                collegeName: '',
+                province: '',
+                major: '',
+                yearLevel: '',
+                students: 0,
+                teachers: 0,
+                coordinator: '',
+                phone: '',
+                lineId: '',
+                email: '',
+                notes: '',
+                refCode: '',
+                confirmedBy: '',
+                synced: false
+            });
+
+            saveState();
+            event.target.reset();
+            renderSlots();
+            updateAdminDashboard();
+            showToast('เพิ่มรอบอบรมสำเร็จ', `เพิ่ม ${round} (${dateTh}) ลงในตารางเรียบร้อยแล้ว`);
+        }
+
+        function resetAllSlotsToClean() {
+            if (!loggedInAdmin || loggedInAdmin.role !== 'Master Admin') {
+                showToast('ไม่มีสิทธิ์ดำเนินการ', 'เฉพาะ Master Admin เท่านั้นที่สามารถรีเซ็ตตารางทั้งหมดได้');
+                return;
+            }
+            if (!confirm('ยืนยันการล้างข้อมูลการจองทั้งหมด เพื่อให้ทุกรอบกลับมาเป็นสถานะ "ว่าง" ใช่หรือไม่?')) {
+                return;
+            }
+            trainingSlots = createCleanSlots2570();
+            saveState();
+            document.getElementById('latest-booking-banner').classList.add('hidden');
+            renderSlots();
+            updateAdminDashboard();
+            showToast('ล้างข้อมูลการจองทั้งหมดแล้ว', 'ทุกรอบอบรมกลับสู่สถานะ "ว่าง" พร้อมเปิดรับลงทะเบียนใหม่');
+        }
+
+        function adminDeleteSlot(slotId) {
+            if (!loggedInAdmin || loggedInAdmin.role !== 'Master Admin') {
+                showToast('ไม่มีสิทธิ์ดำเนินการ', 'เฉพาะ Master Admin เท่านั้นที่สามารถลบรอบอบรมได้');
+                return;
+            }
+            const target = trainingSlots.find(s => s.id === slotId);
+            if (!target) return;
+
+            if (!confirm(`ยืนยันการลบ "${target.round} (${target.dateTh})" ออกจากระบบถาวรหรือไม่?`)) {
+                return;
+            }
+
+            trainingSlots = trainingSlots.filter(s => s.id !== slotId);
+            saveState();
+            renderSlots();
+            updateAdminDashboard();
+            showToast('ลบรอบอบรมสำเร็จ', `ลบ ${target.round} ออกจากตารางเรียบร้อยแล้ว`);
+        }
+
+        function closeBookingModal() {
+            document.getElementById('booking-modal').classList.add('hidden');
+            document.getElementById('booking-form').reset();
+        }
+
+        async function sendPayloadToGoogleSheet(payload) {
+            if (!googleSheetUrl) return false;
+            try {
+                await fetch(googleSheetUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                return true;
+            } catch (err) {
+                console.error('Google Sheet Sync Error:', err);
+                return false;
+            }
+        }
+
+        async function handleBookingSubmit(event) {
+            event.preventDefault();
+            const slotId = document.getElementById('booking-slot-id').value;
+            const slot = trainingSlots.find(s => s.id === slotId);
+            if (!slot) return;
+
+            const btn = document.getElementById('btn-submit-booking');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>กำลังส่งคำขอจองและแจ้งเตือนแอดมิน...</span>';
+
+            const collegeName = document.getElementById('input-college').value.trim();
+            const province = document.getElementById('input-province').value.trim();
+            const major = document.getElementById('input-major').value;
+            const yearLevel = document.getElementById('input-year-level').value;
+            const students = Math.min(12, Math.max(1, parseInt(document.getElementById('input-students').value, 10)));
+            const teachers = parseInt(document.getElementById('input-teachers').value, 10);
+            const coordinator = document.getElementById('input-coordinator').value.trim();
+            const phone = document.getElementById('input-phone').value.trim();
+            const lineId = document.getElementById('input-line').value.trim();
+            const email = document.getElementById('input-email').value.trim();
+            const notes = document.getElementById('input-notes').value.trim();
+            const refCode = `DET-2570-${Math.floor(100 + Math.random() * 900)}`;
+
+            // ตั้งสถานะเป็น pending (รอแอดมินยืนยัน)
+            slot.status = 'pending';
+            slot.collegeName = collegeName;
+            slot.province = province;
+            slot.major = major;
+            slot.yearLevel = yearLevel;
+            slot.students = students;
+            slot.teachers = teachers;
+            slot.coordinator = coordinator;
+            slot.phone = phone;
+            slot.lineId = lineId;
+            slot.email = email;
+            slot.notes = notes;
+            slot.refCode = refCode;
+
+            const synced = await sendPayloadToGoogleSheet({
+                slotId: slot.id,
+                refCode,
+                round: slot.round,
+                date: slot.dateTh,
+                collegeName,
+                province,
+                major,
+                yearLevel,
+                students,
+                teachers,
+                coordinator,
+                phone,
+                lineId,
+                email,
+                notes,
+                status: 'รอแอดมินยืนยัน (Pending)',
+                confirmedBy: '',
+                sendEmailAlert: true
+            });
+            slot.synced = synced;
+
+            saveState();
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span>ส่งคำขอจอง (รอแอดมินยืนยัน)</span>';
+
+            closeBookingModal();
+            renderSlots();
+            if (loggedInAdmin) updateAdminDashboard();
+
+            const banner = document.getElementById('latest-booking-banner');
+            document.getElementById('banner-booking-id').textContent = `REF: #${refCode}`;
+            document.getElementById('banner-college-name').textContent = `${collegeName} (${province}) • สาขา${major} (${students} คน)`;
+            document.getElementById('banner-slot-date').textContent = `${slot.round} (${slot.dateTh})`;
+            document.getElementById('banner-sheet-status').innerHTML = synced
+                ? '<i class="fa-solid fa-envelope-circle-check"></i> ส่งคำขอจองและแจ้งเตือนแอดมินทางอีเมลแล้ว'
+                : '<i class="fa-solid fa-hourglass-half"></i> บันทึกสถานะ "รอแอดมินยืนยัน" เรียบร้อยแล้ว';
+            banner.classList.remove('hidden');
+            banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            showToast(
+                'ส่งคำขอจองแล้ว (รอแอดมินยืนยัน)',
+                'ระบบส่งอีเมลแจ้งเตือนแอดมินเรียบร้อยแล้ว จะติดต่อกลับภายใน 3–5 วันทำการ'
+            );
+        }
+
+        function handleAdminNavClick() {
+            if (loggedInAdmin) {
+                switchViewMode('admin');
+            } else {
+                document.getElementById('login-error-msg').classList.add('hidden');
+                document.getElementById('admin-login-modal').classList.remove('hidden');
+            }
+        }
+
+        function closeAdminLoginModal() {
+            document.getElementById('admin-login-modal').classList.add('hidden');
+        }
+
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            const userInput = document.getElementById('login-username').value.trim();
+            const passInput = document.getElementById('login-password').value;
+
+            const matched = adminAccounts.find(
+                acc => acc.username.toLowerCase() === userInput.toLowerCase() && acc.password === passInput
+            );
+
+            if (!matched) {
+                document.getElementById('login-error-msg').classList.remove('hidden');
+                return;
+            }
+
+            loggedInAdmin = {
+                username: matched.username,
+                name: matched.name,
+                role: matched.role
+            };
+            sessionStorage.setItem('delta_ovec_session', JSON.stringify(loggedInAdmin));
+            document.getElementById('login-username').value = '';
+            document.getElementById('login-password').value = '';
+
+            closeAdminLoginModal();
+            updateSessionUI();
+            switchViewMode('admin');
+            showToast(`ยินดีต้อนรับ ${matched.name}`, `เข้าสู่ระบบในฐานะ ${matched.role} เรียบร้อยแล้ว`);
+        }
+
+        function logoutAdmin() {
+            loggedInAdmin = null;
+            sessionStorage.removeItem('delta_ovec_session');
+            updateSessionUI();
+            switchViewMode('college');
+            showToast('ออกจากระบบแล้ว', 'กลับสู่หน้าเว็บไซต์สำหรับวิทยาลัย');
+        }
+
+        function updateSessionUI() {
+            const pill = document.getElementById('admin-session-pill');
+            const lockIcon = document.getElementById('admin-lock-icon');
+            const adminBtnLabel = document.getElementById('admin-nav-text');
+
+            if (loggedInAdmin) {
+                pill.classList.remove('hidden');
+                pill.classList.add('flex');
+                document.getElementById('session-username').textContent = loggedInAdmin.username;
+                document.getElementById('session-role-badge').textContent = loggedInAdmin.role;
+                lockIcon.className = 'fa-solid fa-user-shield text-delta-cyan';
+                if (adminBtnLabel) adminBtnLabel.textContent = 'แดชบอร์ดแอดมิน';
+
+                document.getElementById('admin-welcome-role').textContent = `${loggedInAdmin.role} (${loggedInAdmin.username})`;
+                const isMaster = loggedInAdmin.role === 'Master Admin';
+                document.getElementById('master-add-slot-bar').classList.toggle('hidden', !isMaster);
+                document.getElementById('btn-reset-all-slots').classList.toggle('hidden', !isMaster);
+                document.getElementById('add-admin-form').classList.toggle('hidden', !isMaster);
+                document.getElementById('master-privilege-badge').innerHTML = isMaster
+                    ? '<i class="fa-solid fa-shield-check mr-1"></i> สิทธิ์ Master Admin: เพิ่ม/ลบแอดมินและแก้ไขตารางได้'
+                    : '<i class="fa-solid fa-user-check mr-1"></i> สิทธิ์ Staff Admin: อนุมัติคำขอจองวิทยาลัย';
+            } else {
+                pill.classList.add('hidden');
+                pill.classList.remove('flex');
+                lockIcon.className = 'fa-solid fa-lock';
+                if (adminBtnLabel) adminBtnLabel.textContent = 'เข้าสู่ระบบแอดมิน';
+            }
+        }
+
+        async function adminConfirmSlot(slotId) {
+            const slot = trainingSlots.find(s => s.id === slotId);
+            if (!slot) return;
+
+            const adminUser = loggedInAdmin ? loggedInAdmin.username : 'Admin';
+            slot.status = 'confirmed';
+            slot.confirmedBy = adminUser;
+
+            saveState();
+            renderSlots();
+            updateAdminDashboard();
+
+            const synced = await sendPayloadToGoogleSheet({
+                slotId: slot.id,
+                refCode: slot.refCode,
+                round: slot.round,
+                date: slot.dateTh,
+                collegeName: slot.collegeName,
+                province: slot.province,
+                major: slot.major,
+                yearLevel: slot.yearLevel,
+                students: slot.students,
+                teachers: slot.teachers,
+                coordinator: slot.coordinator,
+                phone: slot.phone,
+                lineId: slot.lineId,
+                email: slot.email,
+                notes: slot.notes,
+                status: 'ยืนยันสิทธิ์แล้ว (Confirmed)',
+                confirmedBy: adminUser,
+                sendEmailAlert: false
+            });
+            slot.synced = synced;
+            saveState();
+
+            showToast(
+                'ยืนยันสิทธิ์สำเร็จ!',
+                `ยืนยันสิทธิ์ให้ ${slot.collegeName} (${slot.round}) และอัปเดตลง Google Sheet เรียบร้อยแล้ว`
+            );
+        }
+
+        function updateAdminDashboard() {
+            const total = trainingSlots.length;
+            const avail = trainingSlots.filter(s => s.status === 'available').length;
+            const pending = trainingSlots.filter(s => s.status === 'pending').length;
+            const confirmed = trainingSlots.filter(s => s.status === 'confirmed').length;
+
+            document.getElementById('admin-stat-total').textContent = total;
+            document.getElementById('admin-stat-avail').textContent = avail;
+            document.getElementById('admin-stat-pending').textContent = pending;
+            document.getElementById('admin-stat-confirmed').textContent = confirmed;
+
+            const tbody = document.getElementById('admin-bookings-tbody');
+            tbody.innerHTML = '';
+
+            trainingSlots.forEach(slot => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50 transition';
+
+                let statusBadge = '';
+                let actionBtns = '';
+
+                if (slot.status === 'available') {
+                    const isMaster = loggedInAdmin && loggedInAdmin.role === 'Master Admin';
+                    statusBadge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-delta-green border border-emerald-200">ว่าง (12 ที่นั่ง)</span>`;
+                    actionBtns = `
+                        <div class="flex items-center justify-end gap-1.5 flex-wrap">
+                            <button onclick="openAdminEditModal('${slot.id}', 'confirmed')" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-delta-blue text-xs font-bold border border-blue-200 transition flex items-center gap-1" title="แอดมินลงบันทึกการจองให้วิทยาลัย">
+                                <i class="fa-solid fa-plus"></i> บันทึกการจอง
+                            </button>
+                            ${isMaster ? `
+                                <button onclick="adminDeleteSlot('${slot.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold border border-rose-200 transition" title="ลบรอบอบรมนี้ออกจากระบบ">
+                                    <i class="fa-solid fa-trash-can"></i> ลบรอบ
+                                </button>
+                            ` : ''}
+                        </div>
+                    `;
+                } else if (slot.status === 'pending') {
+                    statusBadge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300">รอแอดมินยืนยัน (3–5 วัน)</span>`;
+                    actionBtns = `
+                        <div class="flex items-center justify-end gap-1.5 flex-wrap">
+                            <button onclick="adminConfirmSlot('${slot.id}')" class="px-3 py-1.5 rounded-lg bg-delta-green hover:bg-delta-greenDark text-white text-xs font-bold shadow-sm transition flex items-center gap-1" title="ยืนยันสิทธิ์เข้าอบรม">
+                                <i class="fa-solid fa-check"></i> ยืนยันสิทธิ์
+                            </button>
+                            <button onclick="openAdminEditModal('${slot.id}', 'pending')" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-delta-blue text-xs font-bold border border-blue-200 transition flex items-center gap-1" title="แก้ไขข้อมูลและอีเมล">
+                                <i class="fa-solid fa-pen-to-square"></i> แก้ไข/อัปเดต
+                            </button>
+                            <button onclick="openAdminEditModal('${slot.id}', 'rejected')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold border border-rose-200 transition flex items-center gap-1" title="ปฏิเสธ/ยกเลิกการจอง">
+                                <i class="fa-solid fa-ban"></i> ปฏิเสธ
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    statusBadge = `
+                        <div>
+                            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-100 text-delta-navy border border-blue-200">ยืนยันสิทธิ์แล้ว</span>
+                            ${slot.confirmedBy ? `<div class="text-[10px] text-slate-500 mt-1">โดย: ${slot.confirmedBy}</div>` : ''}
+                        </div>
+                    `;
+                    actionBtns = `
+                        <div class="flex items-center justify-end gap-1.5 flex-wrap">
+                            <button onclick="openAdminEditModal('${slot.id}', 'confirmed')" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-delta-blue text-xs font-bold border border-blue-200 transition flex items-center gap-1">
+                                <i class="fa-solid fa-pen-to-square"></i> แก้ไข/อัปเดต
+                            </button>
+                            <button onclick="openAdminEditModal('${slot.id}', 'rejected')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold border border-rose-200 transition flex items-center gap-1">
+                                <i class="fa-solid fa-rotate-left"></i> ยกเลิกสิทธิ์
+                            </button>
+                        </div>
+                    `;
+                }
+
+                tr.innerHTML = `
+                    <td class="py-3.5 px-4">
+                        <div class="font-bold text-slate-900">${slot.round}</div>
+                        <div class="text-xs text-slate-500">${slot.dateTh}</div>
+                    </td>
+                    <td class="py-3.5 px-4">
+                        ${slot.collegeName ? `
+                            <div class="font-bold text-slate-900">${slot.collegeName}</div>
+                            <div class="text-xs text-slate-500">จ.${slot.province || '-'}</div>
+                        ` : '<span class="text-xs text-slate-400">- ยังไม่มีผู้จอง -</span>'}
+                    </td>
+                    <td class="py-3.5 px-4">
+                        ${slot.students > 0 ? `
+                            <div class="font-semibold text-slate-800">สาขา${slot.major}</div>
+                            <div class="text-xs text-slate-500">${slot.yearLevel || 'ปวส.'} • นศ. ${slot.students}/12 คน (อ. ${slot.teachers} ท่าน)</div>
+                        ` : '-'}
+                    </td>
+                    <td class="py-3.5 px-4">
+                        ${slot.coordinator ? `
+                            <div class="font-semibold text-slate-800">${slot.coordinator}</div>
+                            <div class="text-xs text-slate-600"><i class="fa-solid fa-phone text-[10px] mr-1 text-delta-green"></i>${slot.phone || '-'}</div>
+                            <div class="text-xs font-inter text-[#06C755] font-semibold"><i class="fa-brands fa-line text-[11px] mr-1"></i>${slot.lineId || '-'}</div>
+                            <div class="text-xs font-inter text-delta-blue"><i class="fa-solid fa-envelope text-[10px] mr-1"></i><a href="mailto:${slot.email}" class="hover:underline">${slot.email || '-'}</a></div>
+                            ${slot.notes ? `<div class="text-[11px] text-amber-700 mt-0.5">หมายเหตุ: ${slot.notes}</div>` : ''}
+                        ` : '-'}
+                    </td>
+                    <td class="py-3.5 px-4">${statusBadge}</td>
+                    <td class="py-3.5 px-4 text-right">${actionBtns}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            renderAdminAccountsTable();
+            document.getElementById('gsheet-webhook-url').value = googleSheetUrl;
+        }
+
+        function openAdminEditModal(slotId, presetStatus) {
+            const slot = trainingSlots.find(s => s.id === slotId);
+            if (!slot) return;
+
+            document.getElementById('edit-slot-id').value = slot.id;
+            document.getElementById('edit-modal-title').textContent = `${slot.round} (${slot.dateTh})`;
+            document.getElementById('edit-status').value = presetStatus || (slot.status === 'available' ? 'confirmed' : slot.status);
+            document.getElementById('edit-college').value = slot.collegeName || '';
+            document.getElementById('edit-province').value = slot.province || '';
+            
+            const majorSelect = document.getElementById('edit-major');
+            if (slot.major && Array.from(majorSelect.options).some(o => o.value === slot.major)) {
+                majorSelect.value = slot.major;
+            } else {
+                majorSelect.selectedIndex = 0;
+            }
+
+            const yearSelect = document.getElementById('edit-year-level');
+            if (slot.yearLevel && Array.from(yearSelect.options).some(o => o.value === slot.yearLevel)) {
+                yearSelect.value = slot.yearLevel;
+            } else {
+                yearSelect.selectedIndex = 0;
+            }
+
+            document.getElementById('edit-students').value = slot.students > 0 ? slot.students : 12;
+            document.getElementById('edit-teachers').value = slot.teachers > 0 ? slot.teachers : 1;
+            document.getElementById('edit-coordinator').value = slot.coordinator || '';
+            document.getElementById('edit-phone').value = slot.phone || '';
+            document.getElementById('edit-line').value = slot.lineId || '';
+            document.getElementById('edit-email').value = slot.email || '';
+            document.getElementById('edit-notes').value = slot.notes || '';
+            document.getElementById('edit-reject-reason').value = '';
+
+            toggleRejectReasonBox();
+            document.getElementById('admin-edit-modal').classList.remove('hidden');
+        }
+
+        function closeAdminEditModal() {
+            document.getElementById('admin-edit-modal').classList.add('hidden');
+        }
+
+        function toggleRejectReasonBox() {
+            const status = document.getElementById('edit-status').value;
+            const reasonBox = document.getElementById('reject-reason-box');
+            const detailFields = document.getElementById('edit-details-fields');
+            const collegeInput = document.getElementById('edit-college');
+
+            if (status === 'rejected') {
+                reasonBox.classList.remove('hidden');
+                detailFields.classList.add('opacity-50', 'pointer-events-none');
+                collegeInput.removeAttribute('required');
+            } else {
+                reasonBox.classList.add('hidden');
+                detailFields.classList.remove('opacity-50', 'pointer-events-none');
+                collegeInput.setAttribute('required', 'required');
+            }
+        }
+
+        async function handleAdminUpdateSubmit(event) {
+            event.preventDefault();
+            const slotId = document.getElementById('edit-slot-id').value;
+            const slot = trainingSlots.find(s => s.id === slotId);
+            if (!slot) return;
+
+            const newStatus = document.getElementById('edit-status').value;
+            const adminUser = loggedInAdmin ? loggedInAdmin.username : 'Admin';
+
+            if (newStatus === 'rejected') {
+                const reason = document.getElementById('edit-reject-reason').value.trim() || 'ยกเลิก/ปฏิเสธโดยผู้ดูแลระบบ';
+                const oldCollege = slot.collegeName || 'รายการจอง';
+
+                await sendPayloadToGoogleSheet({
+                    slotId: slot.id,
+                    refCode: slot.refCode || `DET-2570-CANCEL`,
+                    round: slot.round,
+                    date: slot.dateTh,
+                    collegeName: oldCollege,
+                    province: slot.province,
+                    major: slot.major,
+                    yearLevel: slot.yearLevel,
+                    students: slot.students,
+                    teachers: slot.teachers,
+                    coordinator: slot.coordinator,
+                    phone: slot.phone,
+                    lineId: slot.lineId,
+                    email: slot.email,
+                    notes: `เหตุผลยกเลิก: ${reason}`,
+                    status: 'REJECTED / CANCELLED',
+                    confirmedBy: adminUser,
+                    sendEmailAlert: false
+                });
+
+                slot.status = 'available';
+                slot.collegeName = '';
+                slot.province = '';
+                slot.major = '';
+                slot.yearLevel = '';
+                slot.students = 0;
+                slot.teachers = 0;
+                slot.coordinator = '';
+                slot.phone = '';
+                slot.lineId = '';
+                slot.email = '';
+                slot.notes = '';
+                slot.refCode = '';
+                slot.confirmedBy = '';
+
+                saveState();
+                closeAdminEditModal();
+                renderSlots();
+                updateAdminDashboard();
+                showToast('ปฏิเสธ/ยกเลิกคำขอและอัปเดตสำเร็จ', `ยกเลิกคำขอของ ${oldCollege} และคืนรอบ ${slot.dateTh} เป็น "ว่าง" บนหน้าแรกแล้ว`);
+                return;
+            }
+
+            const collegeName = document.getElementById('edit-college').value.trim();
+            if (!collegeName) {
+                showToast('กรุณากรอกชื่อวิทยาลัย', 'โปรดระบุชื่อวิทยาลัย / สถานศึกษา ก่อนบันทึก');
+                return;
+            }
+
+            slot.status = newStatus;
+            slot.collegeName = collegeName;
+            slot.province = document.getElementById('edit-province').value.trim();
+            slot.major = document.getElementById('edit-major').value;
+            slot.yearLevel = document.getElementById('edit-year-level').value;
+            slot.students = Math.min(12, Math.max(1, parseInt(document.getElementById('edit-students').value, 10) || 12));
+            slot.teachers = parseInt(document.getElementById('edit-teachers').value, 10) || 1;
+            slot.coordinator = document.getElementById('edit-coordinator').value.trim();
+            slot.phone = document.getElementById('edit-phone').value.trim();
+            slot.lineId = document.getElementById('edit-line').value.trim();
+            slot.email = document.getElementById('edit-email').value.trim();
+            slot.notes = document.getElementById('edit-notes').value.trim();
+            if (!slot.refCode) {
+                slot.refCode = `DET-2570-${Math.floor(100 + Math.random() * 900)}`;
+            }
+            if (newStatus === 'confirmed') {
+                slot.confirmedBy = adminUser;
+            } else {
+                slot.confirmedBy = '';
+            }
+
+            saveState();
+
+            await sendPayloadToGoogleSheet({
+                slotId: slot.id,
+                refCode: slot.refCode,
+                round: slot.round,
+                date: slot.dateTh,
+                collegeName: slot.collegeName,
+                province: slot.province,
+                major: slot.major,
+                yearLevel: slot.yearLevel,
+                students: slot.students,
+                teachers: slot.teachers,
+                coordinator: slot.coordinator,
+                phone: slot.phone,
+                lineId: slot.lineId,
+                email: slot.email,
+                notes: slot.notes,
+                status: newStatus === 'confirmed' ? 'ยืนยันสิทธิ์แล้ว (Confirmed)' : 'รอแอดมินยืนยัน (Pending)',
+                confirmedBy: adminUser,
+                sendEmailAlert: false
+            });
+
+            closeAdminEditModal();
+            renderSlots();
+            updateAdminDashboard();
+            showToast('อัปเดตข้อมูลหลังบ้านเรียบร้อยแล้ว', `บันทึกข้อมูลของ ${slot.collegeName} (${slot.round}) ลง Google Sheet และอัปเดตหน้าเว็บแล้ว`);
+        }
+
+        function renderAdminAccountsTable() {
+            const tbody = document.getElementById('admin-accounts-tbody');
+            tbody.innerHTML = '';
+            const isMaster = loggedInAdmin && loggedInAdmin.role === 'Master Admin';
+
+            adminAccounts.forEach((acc, idx) => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50';
+                tr.innerHTML = `
+                    <td class="py-3 px-4 font-inter font-bold text-slate-900">${acc.username}</td>
+                    <td class="py-3 px-4 text-slate-700">${acc.name}</td>
+                    <td class="py-3 px-4">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${acc.role === 'Master Admin' ? 'bg-delta-navy text-white' : 'bg-blue-100 text-delta-blue'}">
+                            ${acc.role}
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 text-xs text-slate-500">${acc.isDefault ? 'บัญชีหลักของโครงการ' : 'เพิ่มโดย Master Admin'}</td>
+                    <td class="py-3 px-4 text-right">
+                        ${isMaster && !acc.isDefault ? `
+                            <button onclick="removeAdminAccount(${idx})" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold">
+                                ลบบัญชี
+                            </button>
+                        ` : '<span class="text-xs text-slate-400">-</span>'}
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function handleAddAdminAccount(event) {
+            event.preventDefault();
+            if (!loggedInAdmin || loggedInAdmin.role !== 'Master Admin') return;
+
+            const username = document.getElementById('new-admin-user').value.trim();
+            const password = document.getElementById('new-admin-pass').value.trim();
+            const name = document.getElementById('new-admin-name').value.trim();
+            const role = document.getElementById('new-admin-role').value;
+
+            if (adminAccounts.some(a => a.username.toLowerCase() === username.toLowerCase())) {
+                showToast('ไม่สามารถเพิ่มได้', 'Username นี้มีอยู่ในระบบแล้ว');
+                return;
+            }
+
+            adminAccounts.push({ username, password, name, role, isDefault: false });
+            saveState();
+            event.target.reset();
+            renderAdminAccountsTable();
+            showToast('เพิ่มบัญชีแอดมินสำเร็จ', `สร้างบัญชี ${username} (${role}) เรียบร้อยแล้ว`);
+        }
+
+        function removeAdminAccount(index) {
+            if (!loggedInAdmin || loggedInAdmin.role !== 'Master Admin') return;
+            const removed = adminAccounts.splice(index, 1)[0];
+            saveState();
+            renderAdminAccountsTable();
+            showToast('ลบบัญชีแอดมินแล้ว', `ลบบัญชี ${removed.username} ออกจากระบบ`);
+        }
+
+        function saveGoogleSheetUrl() {
+            const url = document.getElementById('gsheet-webhook-url').value.trim() || DEFAULT_GSHEET_URL;
+            googleSheetUrl = url;
+            localStorage.setItem('delta_ovec_gsheet_url', url);
+
+            const statusEl = document.getElementById('gsheet-connection-status');
+            statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-delta-green"></span><span class="text-delta-green font-bold">เชื่อมต่อ Google Apps Script URL เรียบร้อยแล้ว!</span>`;
+            showToast('บันทึกการเชื่อมต่อ Google Sheet', 'ทุกการจองและการยืนยันจะถูกส่งเข้า Google Sheet พร้อม Timestamp อัตโนมัติ');
+        }
+
+        async function syncAllToGoogleSheet() {
+            if (!googleSheetUrl) {
+                showToast('กรุณาระบุ Web App URL ก่อน', 'วางลิงก์ Google Apps Script Web App URL ในช่องด้านบนแล้วกดบันทึก');
+                return;
+            }
+            const booked = trainingSlots.filter(s => s.status !== 'available');
+            for (const slot of booked) {
+                await sendPayloadToGoogleSheet({
+                    slotId: slot.id,
+                    refCode: slot.refCode,
+                    round: slot.round,
+                    date: slot.dateTh,
+                    collegeName: slot.collegeName,
+                    province: slot.province,
+                    major: slot.major,
+                    yearLevel: slot.yearLevel,
+                    students: slot.students,
+                    teachers: slot.teachers,
+                    coordinator: slot.coordinator,
+                    phone: slot.phone,
+                    lineId: slot.lineId,
+                    email: slot.email,
+                    notes: slot.notes,
+                    status: slot.status,
+                    confirmedBy: slot.confirmedBy,
+                    sendEmailAlert: false
+                });
+            }
+            showToast('ซิงก์ข้อมูลสำเร็จ', `ส่งรายการจองทั้งหมด (${booked.length} รายการ) ไปยัง Google Sheet แล้ว`);
+        }
+
+        function exportBookingsCSV() {
+            const headers = ['BookingID', 'Round', 'Date', 'Status', 'CollegeName', 'Province', 'Major', 'YearLevel', 'Students', 'Teachers', 'Coordinator', 'Phone', 'LineID', 'Email', 'ConfirmedBy'];
+            const rows = trainingSlots.map(s => [
+                s.refCode || '-',
+                s.round,
+                s.dateTh,
+                s.status,
+                s.collegeName || '-',
+                s.province || '-',
+                s.major || '-',
+                s.yearLevel || '-',
+                s.students,
+                s.teachers,
+                s.coordinator || '-',
+                s.phone || '-',
+                s.lineId || '-',
+                s.email || '-',
+                s.confirmedBy || '-'
+            ]);
+
+            const csvContent = '\uFEFF' + [headers, ...rows]
+                .map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+                .join('\n');
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `Delta_OVEC_Training_Bookings_2570.csv`;
+            link.click();
+            showToast('ดาวน์โหลดไฟล์ CSV สำเร็จ', 'สามารถนำเข้า (Import) ไฟล์นี้ลงใน Google Sheets ได้ทันที');
+        }
+
+        function filterSlots(filterType) {
+            currentFilter = filterType;
+            ['all', 'available', 'pending', 'confirmed'].forEach(type => {
+                const btn = document.getElementById(`filter-${type}`);
+                if (!btn) return;
+                if (type === filterType) {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-delta-navy text-white transition flex items-center gap-1.5';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5';
+                }
+            });
+            renderSlots();
+        }
+
+        function switchViewMode(mode) {
+            if (mode === 'admin' && !loggedInAdmin) {
+                handleAdminNavClick();
+                return;
+            }
+
+            const collegeContainer = document.getElementById('college-view-container');
+            const adminContainer = document.getElementById('admin-view-container');
+            const collegeNav = document.getElementById('college-nav-links');
+            const navCta = document.getElementById('nav-cta-btn');
+            const btnCollege = document.getElementById('btn-view-college');
+            const btnAdmin = document.getElementById('btn-view-admin');
+
+            if (mode === 'admin') {
+                collegeContainer.classList.add('hidden');
+                adminContainer.classList.remove('hidden');
+                collegeNav.classList.add('hidden');
+                navCta.classList.add('hidden');
+
+                btnAdmin.className = 'px-2.5 py-1 rounded-md font-medium transition-all bg-delta-green text-white shadow-sm flex items-center gap-1.5 relative';
+                btnCollege.className = 'px-2.5 py-1 rounded-md font-medium transition-all text-slate-300 hover:text-white flex items-center gap-1.5';
+                updateAdminDashboard();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                adminContainer.classList.add('hidden');
+                collegeContainer.classList.remove('hidden');
+                collegeNav.classList.remove('hidden');
+                navCta.classList.remove('hidden');
+
+                btnCollege.className = 'px-2.5 py-1 rounded-md font-medium transition-all bg-delta-blue text-white shadow-sm flex items-center gap-1.5';
+                btnAdmin.className = 'px-2.5 py-1 rounded-md font-medium transition-all text-slate-300 hover:text-white flex items-center gap-1.5 relative';
+                renderSlots();
+            }
+        }
+
+        function switchAdminTab(tabName) {
+            ['bookings', 'gsheet', 'accounts'].forEach(t => {
+                const panel = document.getElementById(`admin-panel-${t}`);
+                const btn = document.getElementById(`admintab-${t}`);
+                if (t === tabName) {
+                    panel.classList.remove('hidden');
+                    btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-delta-navy text-white shadow-sm transition flex items-center gap-2';
+                } else {
+                    panel.classList.add('hidden');
+                    btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition flex items-center gap-2';
+                }
+            });
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'th' ? 'en' : 'th';
+            document.documentElement.lang = currentLang;
+            document.getElementById('lang-label').textContent = currentLang === 'th' ? 'TH / EN' : 'EN / TH';
+            renderSlots();
+        }
+
+        function showToast(title, message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 4800);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updateSessionUI();
+            selectTimetableDay('day1');
+            renderSlots();
+            syncFromGoogleSheet(false);
+
+            setInterval(() => {
+                syncFromGoogleSheet(false);
+            }, 15000);
+        });
+    </script>
+</body>
+</html>
