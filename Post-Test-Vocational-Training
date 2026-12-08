@@ -94,7 +94,6 @@
                     </div>
                 </div>
             </div>
-            <!-- Right side intentionally kept clean without navigation links -->
         </div>
     </header>
 
@@ -102,10 +101,10 @@
     <div class="relative flex-grow flex flex-col">
         <section class="relative w-full hero-bg-gradient overflow-hidden pt-10 pb-28 sm:pt-14 sm:pb-36 lg:pt-16 lg:pb-40 border-b border-sky-100/60">
             
-            <!-- Optional External Background Image Layer (Users can set custom URL in data-bg if hosted on Google Drive/Sites) -->
+            <!-- Optional External Background Image Layer -->
             <div id="custom-hero-bg" class="absolute inset-0 bg-cover bg-right bg-no-repeat opacity-90 pointer-events-none"></div>
 
-            <!-- Built-in High-Detail Futuristic Delta SCARA Robotic Arm & Smart Factory Line SVG Illustration (Matches Mockup) -->
+            <!-- Built-in High-Detail Futuristic Delta SCARA Robotic Arm & Smart Factory Line SVG Illustration -->
             <div class="absolute inset-y-0 right-0 w-full lg:w-[68%] pointer-events-none select-none overflow-hidden flex items-center justify-end">
                 <svg class="w-full h-full object-cover opacity-90" viewBox="0 0 960 460" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMaxYMid slice">
                     <defs>
@@ -198,8 +197,12 @@
                         <rect x="65" y="55" width="145" height="62" rx="14" fill="url(#robotWhite)" stroke="#CBD5E1" stroke-width="2"/>
                         <rect x="68" y="42" width="52" height="16" rx="5" fill="url(#deltaBlueGrad)"/>
                         <rect x="86" y="12" width="14" height="155" rx="4" fill="#94A3B8"/>
-                        <!-- Delta Triangle Mark -->
-                        <polygon points="122,78 113,93 131,93" fill="#00539F"/>
+                        <!-- Delta Logo Image on Robot 3 -->
+                        <image 
+                            href="https://www.deltathailand.com/th/images/logo-2026.png" 
+                            x="114" y="72" width="84" height="28" 
+                            preserveAspectRatio="xMidYMid meet"
+                        />
                     </g>
 
                     <!-- SCARA ROBOT 2 (Midground Center) -->
@@ -221,12 +224,12 @@
                         <line x1="94" y1="22" x2="109" y2="25" stroke="#475569" stroke-width="2"/>
                         <line x1="94" y1="30" x2="109" y2="33" stroke="#475569" stroke-width="2"/>
                         <line x1="94" y1="38" x2="109" y2="41" stroke="#475569" stroke-width="2"/>
-                        <!-- Delta Logo on Arm -->
-                        <g transform="translate(132, 85)">
-                            <polygon points="10,0 0,16 20,16" fill="#00539F"/>
-                            <circle cx="10" cy="11" r="3" fill="#FFFFFF"/>
-                            <text x="24" y="15" fill="#00539F" font-family="Inter, sans-serif" font-weight="800" font-size="14" letter-spacing="0.5">DELTA</text>
-                        </g>
+                        <!-- Delta Logo Image on Arm 2 -->
+                        <image 
+                            href="https://www.deltathailand.com/th/images/logo-2026.png" 
+                            x="128" y="79" width="102" height="32" 
+                            preserveAspectRatio="xMidYMid meet"
+                        />
                     </g>
 
                     <!-- SCARA ROBOT 1 (Foreground Hero Right) -->
@@ -270,12 +273,12 @@
                         <rect x="95" y="218" width="34" height="22" rx="4" fill="#334155"/>
                         <rect x="101" y="240" width="22" height="14" rx="2" fill="#00539F"/>
 
-                        <!-- Official DELTA Branding on SCARA Housing -->
-                        <g transform="translate(152, 98)">
-                            <polygon points="13,0 0,21 26,21" fill="#00539F"/>
-                            <circle cx="13" cy="14.5" r="4" fill="#FFFFFF"/>
-                            <text x="32" y="19.5" fill="#00539F" font-family="Inter, sans-serif" font-weight="800" font-size="18" letter-spacing="0.8">DELTA</text>
-                        </g>
+                        <!-- Official DELTA Logo Image on SCARA Housing -->
+                        <image 
+                            href="https://www.deltathailand.com/th/images/logo-2026.png" 
+                            x="145" y="90" width="124" height="40" 
+                            preserveAspectRatio="xMidYMid meet"
+                        />
                     </g>
 
                     <!-- Futuristic Optical Data Light Beam Sweeping Across Conveyor -->
@@ -294,7 +297,7 @@
                 </svg>
             </div>
 
-            <!-- Smooth Left & Bottom Gradient Overlays for 100% Crisp Text Readability -->
+            <!-- Smooth Left & Bottom Gradient Overlays for Crisp Text Readability -->
             <div class="absolute inset-0 hero-left-fade pointer-events-none"></div>
             <div class="absolute inset-x-0 bottom-0 h-28 hero-bottom-fade pointer-events-none"></div>
 
@@ -331,7 +334,6 @@
                 <!-- CARD 1: DAY 1 -->
                 <article class="group bg-white rounded-2xl border border-slate-200/80 shadow-card hover:shadow-card-hover hover:-translate-y-1.5 transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between">
                     <div>
-                        <!-- Top Section: Pill + Details on Left, Custom PLC SVG Icon on Right -->
                         <div class="flex items-start justify-between gap-3 mb-5">
                             <div>
                                 <span class="inline-block px-3.5 py-1 rounded-full bg-delta-cyan text-white text-xs font-bold tracking-wider uppercase font-inter shadow-xs mb-3">
@@ -341,14 +343,13 @@
                                     แบบทดสอบหลังเรียน วันที่ 1
                                 </h3>
                                 <p class="text-sm font-medium text-slate-600 mt-1">
-                                    ความรู้พื้นฐานระบบอัตโนมัติ และ PLC
+                                    ความรู้พื้นฐานระบบอัตโนมัติ PLC HMI
                                 </p>
                                 <p class="text-xs sm:text-[13px] text-slate-500 mt-2.5 font-medium">
                                     เวลาที่แนะนำ: <span class="text-slate-700 font-semibold">15 นาที</span> | <span class="text-delta-blue font-bold">10 ข้อ</span>
                                 </p>
                             </div>
 
-                            <!-- Custom SVG Icon: PLC Controller in Delta Blue -->
                             <div class="w-14 h-14 rounded-2xl bg-sky-50 border border-sky-100 text-delta-blue flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">
                                 <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <rect x="5" y="6" width="26" height="24" rx="3" stroke="#00539F" stroke-width="2" fill="#E6F6FD"/>
@@ -367,7 +368,6 @@
                         </div>
                     </div>
 
-                    <!-- Primary Action Button + URL Caption -->
                     <div class="pt-2">
                         <a href="https://forms.gle/1mpwTaabG4MD2ype6" 
                            target="_blank" 
@@ -387,7 +387,6 @@
                 <!-- CARD 2: DAY 2 -->
                 <article class="group bg-white rounded-2xl border border-slate-200/80 shadow-card hover:shadow-card-hover hover:-translate-y-1.5 transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between">
                     <div>
-                        <!-- Top Section: Pill + Details on Left, Custom HMI & Sensor SVG Icon on Right -->
                         <div class="flex items-start justify-between gap-3 mb-5">
                             <div>
                                 <span class="inline-block px-3.5 py-1 rounded-full bg-delta-cyan text-white text-xs font-bold tracking-wider uppercase font-inter shadow-xs mb-3">
@@ -397,20 +396,18 @@
                                     แบบทดสอบหลังเรียน วันที่ 2
                                 </h3>
                                 <p class="text-sm font-medium text-slate-600 mt-1">
-                                    ระบบแสดงผล HMI และเทคโนโลยีเซนเซอร์
+                                    Delta Robot 
                                 </p>
                                 <p class="text-xs sm:text-[13px] text-slate-500 mt-2.5 font-medium">
                                     เวลาที่แนะนำ: <span class="text-slate-700 font-semibold">15 นาที</span> | <span class="text-delta-blue font-bold">10 ข้อ</span>
                                 </p>
                             </div>
 
-                            <!-- Custom SVG Icon: HMI Screen & Sensor in Delta Blue -->
                             <div class="w-14 h-14 rounded-2xl bg-sky-50 border border-sky-100 text-delta-blue flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">
                                 <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <rect x="4" y="6" width="22" height="17" rx="2.5" stroke="#00539F" stroke-width="2" fill="#E6F6FD"/>
                                     <path d="M8 16H11L13 11L16 19L18 14H22" stroke="#00539F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                                     <path d="M11 27H19M15 23V27" stroke="#00539F" stroke-width="1.8" stroke-linecap="round"/>
-                                    <!-- Sensor Probe & Signal Waves -->
                                     <rect x="28" y="13" width="4" height="12" rx="1.5" fill="#00539F"/>
                                     <path d="M29 9C30.8 9 32.2 10.2 32.5 11.8" stroke="#00A0E9" stroke-width="1.8" stroke-linecap="round"/>
                                     <line x1="30" y1="25" x2="30" y2="30" stroke="#00539F" stroke-width="1.8" stroke-linecap="round"/>
@@ -419,7 +416,6 @@
                         </div>
                     </div>
 
-                    <!-- Primary Action Button + URL Caption -->
                     <div class="pt-2">
                         <a href="https://forms.gle/viVjEiWQ1tWn9cJB7" 
                            target="_blank" 
@@ -439,7 +435,6 @@
                 <!-- CARD 3: DAY 3 -->
                 <article class="group bg-white rounded-2xl border border-slate-200/80 shadow-card hover:shadow-card-hover hover:-translate-y-1.5 transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between">
                     <div>
-                        <!-- Top Section: Pill + Details on Left, Custom Robotic Arm / Integration SVG Icon on Right -->
                         <div class="flex items-start justify-between gap-3 mb-5">
                             <div>
                                 <span class="inline-block px-3.5 py-1 rounded-full bg-delta-cyan text-white text-xs font-bold tracking-wider uppercase font-inter shadow-xs mb-3">
@@ -456,29 +451,23 @@
                                 </p>
                             </div>
 
-                            <!-- Custom SVG Icon: Robotic Arm / System Integration in Delta Blue -->
                             <div class="w-14 h-14 rounded-2xl bg-sky-50 border border-sky-100 text-delta-blue flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">
                                 <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <!-- Conveyor Base -->
                                     <rect x="5" y="26" width="26" height="4" rx="2" fill="#E6F6FD" stroke="#00539F" stroke-width="1.8"/>
                                     <circle cx="9" cy="28" r="1" fill="#00539F"/>
                                     <circle cx="18" cy="28" r="1" fill="#00539F"/>
                                     <circle cx="27" cy="28" r="1" fill="#00539F"/>
-                                    <!-- Robotic Arm Base & Links -->
                                     <path d="M11 26V21H17V26" stroke="#00539F" stroke-width="1.8" stroke-linejoin="round"/>
                                     <path d="M14 21L10 13L21 8L25 13" stroke="#00539F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
                                     <circle cx="10" cy="13" r="2.2" fill="#00A0E9"/>
                                     <circle cx="21" cy="8" r="2.2" fill="#00539F"/>
-                                    <!-- Gripper -->
                                     <path d="M23 13V16M27 13V16M22 13H28" stroke="#00539F" stroke-width="1.6" stroke-linecap="round"/>
-                                    <!-- Workpiece Box -->
                                     <rect x="22" y="19" width="6" height="6" rx="1" fill="#E6F6FD" stroke="#00A0E9" stroke-width="1.6"/>
                                 </svg>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Primary Action Button + URL Caption -->
                     <div class="pt-2">
                         <a href="https://forms.gle/mbpynLBdojNcuE6p9" 
                            target="_blank" 
@@ -501,8 +490,6 @@
             <div class="mt-7 sm:mt-8 bg-white rounded-xl border border-slate-200/90 shadow-xs px-5 py-4 text-center">
                 <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
                     <span class="font-bold text-slate-900">คำแนะนำ:</span> 
-                    โปรดใช้บัญชี Google ของท่านในการเข้าทำแบบทดสอบ 
-                    <span class="mx-1.5 text-slate-300">|</span> 
                     <span class="inline-block font-semibold text-delta-blue bg-sky-50 border border-sky-200/80 px-2.5 py-0.5 rounded-md mt-1 sm:mt-0">
                         โปรดทำจนกว่าคะแนนได้ 80% อย่างต่ำ
                     </span>
@@ -517,6 +504,19 @@
             &copy; Delta Electronics (Thailand) PCL. | Vocational Industry Skills in Technology &amp; Automation
         </p>
     </footer>
+
+    <!-- Fallback script for SVG <image> logos in case external host blocks cross-origin SVG embedding -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const svgLogos = document.querySelectorAll("svg image");
+            const fallbackUrl = "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Delta_Electronics_logo.svg/320px-Delta_Electronics_logo.svg.png";
+            const testImg = new Image();
+            testImg.onerror = function () {
+                svgLogos.forEach(img => img.setAttribute("href", fallbackUrl));
+            };
+            testImg.src = "https://www.deltathailand.com/th/images/logo-2026.png";
+        });
+    </script>
 
 </body>
 </html>
