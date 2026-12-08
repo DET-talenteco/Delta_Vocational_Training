@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบทดสอบหลังเรียน (Post-Test) - Vocational Industry Skills in Technology & Automation</title>
+    
+    <!-- Google Fonts: Prompt (Thai) & Inter (English/Numbers) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Inter', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        delta: {
+                            blue: '#00539F',      // Primary Delta Corporate Blue
+                            darkBlue: '#003d75',  // Darker shade for hover states
+                            cyan: '#00A0E9',      // Delta Cyan Accent
+                            lightCyan: '#E6F6FD', // Soft cyan tint
+                            navy: '#1E293B',      // Primary dark typography
+                            slate: '#64748B',     // Secondary muted text
+                        }
+                    },
+                    boxShadow: {
+                        'card': '0 10px 30px -5px rgba(0, 83, 159, 0.10), 0 4px 12px -2px rgba(15, 23, 42, 0.05)',
+                        'card-hover': '0 20px 40px -8px rgba(0, 83, 159, 0.18), 0 8px 16px -4px rgba(15, 23, 42, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Seamless hero industrial background blend */
+        .hero-bg-gradient {
+            background: linear-gradient(135deg, #f8fcff 0%, #ebf6fc 48%, #d4eefb 100%);
+        }
+        .hero-left-fade {
+            background: linear-gradient(90deg, rgba(248, 252, 255, 0.98) 0%, rgba(248, 252, 255, 0.92) 42%, rgba(248, 252, 255, 0.35) 75%, rgba(248, 252, 255, 0) 100%);
+        }
+        .hero-bottom-fade {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(248, 251, 254, 0.85) 75%, #f8fbfe 100%);
+        }
+        @media (max-width: 768px) {
+            .hero-left-fade {
+                background: linear-gradient(180deg, rgba(248, 252, 255, 0.94) 0%, rgba(248, 252, 255, 0.85) 65%, rgba(248, 252, 255, 0.55) 100%);
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#f8fbfe] text-delta-navy font-sans antialiased selection:bg-delta-cyan selection:text-white min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- 1. TOP HEADER BAR (Clean white, dual logos + project title, no nav links) -->
+    <header class="w-full bg-white border-b border-slate-200/80 sticky top-0 z-30 shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 flex items-center justify-between">
+            <!-- Left: Dual Logos + Vertical Divider + Project Title -->
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4">
+                <div class="flex items-center gap-3 shrink-0">
+                    <!-- Delta Electronics Thailand Logo -->
+                    <img 
+                        src="https://www.deltathailand.com/th/images/logo-2026.png" 
+                        alt="Delta Electronics Thailand" 
+                        class="h-7 sm:h-9 w-auto object-contain"
+                        onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Delta_Electronics_logo.svg/320px-Delta_Electronics_logo.svg.png';"
+                    />
+                    <!-- Vertical Divider -->
+                    <div class="h-7 w-[1px] bg-slate-300"></div>
+                    <!-- OVEC (สอศ.) Logo -->
+                    <img 
+                        src="https://upload.wikimedia.org/wikipedia/th/5/50/%E0%B8%95%E0%B8%A3%E0%B8%B2%E0%B8%AA%E0%B8%B3%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%93%E0%B8%B0%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AD%E0%B8%B2%E0%B8%8A%E0%B8%B5%E0%B8%A7%E0%B8%A8%E0%B8%B6%E0%B8%81%E0%B8%A9%E0%B8%B2.svg" 
+                        alt="สำนักงานคณะกรรมการการอาชีวศึกษา (สอศ.)" 
+                        class="h-8 sm:h-12 w-auto object-contain"
+                    />
+                </div>
+
+                <!-- Divider on larger screens -->
+                <div class="hidden md:block h-8 w-[1px] bg-slate-200 mx-1"></div>
+
+                <!-- Project Name -->
+                <div class="min-w-0">
+                    <div class="text-sm sm:text-base lg:text-[17px] font-bold text-delta-blue font-inter leading-tight tracking-tight">
+                        Vocational Industry Skills in Technology &amp; Automation
+                    </div>
+                    <div class="text-xs sm:text-[13px] font-medium text-slate-600 leading-snug mt-0.5">
+                        โครงการพัฒนาทักษะอุตสาหกรรมด้านเทคโนโลยีและระบบอัตโนมัติสำหรับนักเรียนอาชีวะ
+                    </div>
+                </div>
+            </div>
+            <!-- Right side intentionally kept clean without navigation links -->
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION WITH BLENDED DELTA INDUSTRIAL AUTOMATION VISUAL -->
+    <div class="relative flex-grow flex flex-col">
+        <section class="relative w-full hero-bg-gradient overflow-hidden pt-10 pb-28 sm:pt-14 sm:pb-36 lg:pt-16 lg:pb-40 border-b border-sky-100/60">
+            
+            <!-- Optional External Background Image Layer (Users can set custom URL in data-bg if hosted on Google Drive/Sites) -->
+            <div id="custom-hero-bg" class="absolute inset-0 bg-cover bg-right bg-no-repeat opacity-90 pointer-events-none"></div>
+
+            <!-- Built-in High-Detail Futuristic Delta SCARA Robotic Arm & Smart Factory Line SVG Illustration (Matches Mockup) -->
+            <div class="absolute inset-y-0 right-0 w-full lg:w-[68%] pointer-events-none select-none overflow-hidden flex items-center justify-end">
+                <svg class="w-full h-full object-cover opacity-90" viewBox="0 0 960 460" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMaxYMid slice">
+                    <defs>
+                        <!-- Holographic & Light Beam Gradients -->
+                        <linearGradient id="skyBackdrop" x1="0" y1="0" x2="960" y2="460" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#E6F6FD" stop-opacity="0"/>
+                            <stop offset="45%" stop-color="#BCE6FA" stop-opacity="0.45"/>
+                            <stop offset="100%" stop-color="#7CCDF4" stop-opacity="0.65"/>
+                        </linearGradient>
+                        <linearGradient id="cyberBeam" x1="120" y1="220" x2="960" y2="380" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#00A0E9" stop-opacity="0"/>
+                            <stop offset="35%" stop-color="#38BDF8" stop-opacity="0.55"/>
+                            <stop offset="70%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+                            <stop offset="100%" stop-color="#00A0E9" stop-opacity="0.7"/>
+                        </linearGradient>
+                        <linearGradient id="robotWhite" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="65%" stop-color="#E2E8F0"/>
+                            <stop offset="100%" stop-color="#CBD5E1"/>
+                        </linearGradient>
+                        <linearGradient id="robotShadow" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#94A3B8"/>
+                            <stop offset="100%" stop-color="#64748B"/>
+                        </linearGradient>
+                        <linearGradient id="deltaBlueGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#0066CC"/>
+                            <stop offset="100%" stop-color="#004488"/>
+                        </linearGradient>
+                        <linearGradient id="hmiScreen" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#E0F2FE"/>
+                            <stop offset="100%" stop-color="#7DD3FC"/>
+                        </linearGradient>
+                        <filter id="glowBlur" x="-20%" y="-20%" width="140%" height="140%">
+                            <feGaussianBlur stdDeviation="8" result="blur"/>
+                            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                        </filter>
+                    </defs>
+
+                    <!-- Ambient Factory Sky & Digital Grid -->
+                    <rect width="960" height="460" fill="url(#skyBackdrop)"/>
+                    
+                    <!-- Digital Smart Factory HUD Panels in Background -->
+                    <g opacity="0.45">
+                        <!-- HUD Panel 1 (Right Back) -->
+                        <polygon points="620,25 940,5 940,175 620,165" fill="#00A0E9" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="1.5"/>
+                        <line x1="640" y1="52" x2="915" y2="38" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.8"/>
+                        <rect x="645" y="70" width="75" height="35" rx="4" fill="#FFFFFF" fill-opacity="0.35"/>
+                        <rect x="735" y="65" width="85" height="38" rx="4" fill="#FFFFFF" fill-opacity="0.35"/>
+                        <rect x="835" y="60" width="80" height="40" rx="4" fill="#FFFFFF" fill-opacity="0.35"/>
+                        <!-- Matrix Dots -->
+                        <g fill="#FFFFFF" fill-opacity="0.55">
+                            <circle cx="660" cy="130" r="3"/><circle cx="680" cy="130" r="3"/><circle cx="700" cy="130" r="3"/><circle cx="720" cy="130" r="3"/>
+                            <circle cx="740" cy="128" r="3"/><circle cx="760" cy="128" r="3"/><circle cx="780" cy="128" r="3"/><circle cx="800" cy="128" r="3"/>
+                            <circle cx="660" cy="145" r="3"/><circle cx="680" cy="145" r="3"/><circle cx="700" cy="145" r="3"/><circle cx="720" cy="145" r="3"/>
+                            <circle cx="740" cy="143" r="3"/><circle cx="760" cy="143" r="3"/><circle cx="780" cy="143" r="3"/><circle cx="800" cy="143" r="3"/>
+                        </g>
+
+                        <!-- HUD Panel 2 (Mid Back) -->
+                        <polygon points="390,85 585,68 585,180 390,185" fill="#00A0E9" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="1.2"/>
+                        <line x1="405" y1="108" x2="565" y2="96" stroke="#FFFFFF" stroke-width="1.2"/>
+                        <rect x="408" y="122" width="145" height="42" rx="3" fill="#FFFFFF" fill-opacity="0.3"/>
+                    </g>
+
+                    <!-- Perspective Automated Conveyor Line Base -->
+                    <g>
+                        <!-- Conveyor Track Perspective -->
+                        <polygon points="140,245 960,360 960,460 220,460" fill="#E2E8F0"/>
+                        <polygon points="140,245 960,360 960,382 140,256" fill="#CBD5E1"/>
+                        <!-- Conveyor Side Panels & HMI Stations -->
+                        <polygon points="360,295 495,318 495,460 360,460" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+                        <!-- Embedded Delta HMI Touch Panel on Line -->
+                        <polygon points="392,316 458,328 452,382 386,368" fill="#1E293B"/>
+                        <polygon points="397,322 452,332 447,375 392,363" fill="url(#hmiScreen)"/>
+                        <!-- HMI UI Mini Bars -->
+                        <line x1="402" y1="335" x2="438" y2="342" stroke="#00539F" stroke-width="2.5"/>
+                        <line x1="401" y1="345" x2="428" y2="350" stroke="#00A0E9" stroke-width="2"/>
+                        <rect x="400" y="354" width="14" height="8" rx="1" fill="#00539F"/>
+                        <rect x="418" y="357" width="14" height="8" rx="1" fill="#10B981"/>
+                        <!-- Industrial Push Buttons below HMI -->
+                        <circle cx="402" cy="390" r="4.5" fill="#10B981"/>
+                        <circle cx="415" cy="393" r="4.5" fill="#EF4444"/>
+                        <circle cx="428" cy="396" r="4.5" fill="#F59E0B"/>
+                        <circle cx="441" cy="399" r="4.5" fill="#00539F"/>
+                    </g>
+
+                    <!-- SCARA ROBOT 3 (Background Left-Center) -->
+                    <g transform="translate(275, 115) scale(0.58)" opacity="0.88">
+                        <path d="M110,45 C140,-15 215,-10 225,85" stroke="#1E293B" stroke-width="9" fill="none" stroke-linecap="round"/>
+                        <rect x="165" y="135" width="68" height="105" rx="8" fill="url(#robotShadow)"/>
+                        <rect x="65" y="55" width="145" height="62" rx="14" fill="url(#robotWhite)" stroke="#CBD5E1" stroke-width="2"/>
+                        <rect x="68" y="42" width="52" height="16" rx="5" fill="url(#deltaBlueGrad)"/>
+                        <rect x="86" y="12" width="14" height="155" rx="4" fill="#94A3B8"/>
+                        <!-- Delta Triangle Mark -->
+                        <polygon points="122,78 113,93 131,93" fill="#00539F"/>
+                    </g>
+
+                    <!-- SCARA ROBOT 2 (Midground Center) -->
+                    <g transform="translate(415, 92) scale(0.76)" opacity="0.95">
+                        <!-- Umbilical Cable Loop -->
+                        <path d="M125,48 C165,-25 255,-15 268,95" stroke="#0F172A" stroke-width="10" fill="none" stroke-linecap="round"/>
+                        <!-- Base Pedestal -->
+                        <rect x="190" y="155" width="84" height="135" rx="10" fill="url(#robotShadow)"/>
+                        <ellipse cx="232" cy="155" rx="42" ry="10" fill="#CBD5E1"/>
+                        <!-- Lower Arm -->
+                        <rect x="135" y="128" width="130" height="34" rx="14" fill="#CBD5E1"/>
+                        <!-- Upper SCARA Body -->
+                        <rect x="68" y="58" width="175" height="74" rx="18" fill="url(#robotWhite)" stroke="#CBD5E1" stroke-width="2"/>
+                        <!-- Blue Accent Cap -->
+                        <path d="M72,58 Q98,42 128,58 Z" fill="url(#deltaBlueGrad)"/>
+                        <rect x="74" y="48" width="54" height="14" rx="5" fill="url(#deltaBlueGrad)"/>
+                        <!-- Ball Screw / Z-Axis Quill -->
+                        <rect x="94" y="10" width="15" height="185" rx="4" fill="#94A3B8"/>
+                        <line x1="94" y1="22" x2="109" y2="25" stroke="#475569" stroke-width="2"/>
+                        <line x1="94" y1="30" x2="109" y2="33" stroke="#475569" stroke-width="2"/>
+                        <line x1="94" y1="38" x2="109" y2="41" stroke="#475569" stroke-width="2"/>
+                        <!-- Delta Logo on Arm -->
+                        <g transform="translate(132, 85)">
+                            <polygon points="10,0 0,16 20,16" fill="#00539F"/>
+                            <circle cx="10" cy="11" r="3" fill="#FFFFFF"/>
+                            <text x="24" y="15" fill="#00539F" font-family="Inter, sans-serif" font-weight="800" font-size="14" letter-spacing="0.5">DELTA</text>
+                        </g>
+                    </g>
+
+                    <!-- SCARA ROBOT 1 (Foreground Hero Right) -->
+                    <g transform="translate(585, 58)">
+                        <!-- Heavy Black Umbilical Cable Arch -->
+                        <path d="M138,52 C185,-38 295,-25 312,115" stroke="#0F172A" stroke-width="12" fill="none" stroke-linecap="round"/>
+                        
+                        <!-- Secondary Background Arm on Far Right -->
+                        <g transform="translate(215, 65) scale(0.75)" opacity="0.9">
+                            <path d="M110,45 C150,-25 235,-15 245,95" stroke="#1E293B" stroke-width="10" fill="none" stroke-linecap="round"/>
+                            <rect x="65" y="55" width="160" height="68" rx="16" fill="url(#robotWhite)" stroke="#CBD5E1" stroke-width="2"/>
+                            <rect x="70" y="45" width="50" height="14" rx="5" fill="url(#deltaBlueGrad)"/>
+                        </g>
+
+                        <!-- Main Pedestal Base -->
+                        <rect x="218" y="182" width="102" height="175" rx="12" fill="url(#robotShadow)"/>
+                        <rect x="218" y="182" width="102" height="18" rx="6" fill="#CBD5E1"/>
+                        
+                        <!-- Articulated Lower Forearm -->
+                        <rect x="148" y="152" width="165" height="40" rx="18" fill="#CBD5E1" stroke="#94A3B8" stroke-width="1.5"/>
+                        
+                        <!-- Main SCARA Upper Arm Housing -->
+                        <rect x="72" y="68" width="210" height="88" rx="22" fill="url(#robotWhite)" stroke="#CBD5E1" stroke-width="2.5"/>
+                        <!-- Blue LED Trim Line -->
+                        <line x1="82" y1="146" x2="272" y2="146" stroke="#00A0E9" stroke-width="3.5" stroke-linecap="round"/>
+                        
+                        <!-- Delta Blue Motor Housing Top -->
+                        <rect x="80" y="52" width="64" height="18" rx="6" fill="url(#deltaBlueGrad)"/>
+                        <ellipse cx="112" cy="52" rx="32" ry="6" fill="#0077E6"/>
+                        
+                        <!-- Precision Ball-Screw Z-Axis Shaft -->
+                        <rect x="103" y="6" width="18" height="225" rx="5" fill="#94A3B8" stroke="#64748B" stroke-width="1"/>
+                        <!-- Screw Threads -->
+                        <g stroke="#475569" stroke-width="2">
+                            <line x1="103" y1="16" x2="121" y2="20"/>
+                            <line x1="103" y1="24" x2="121" y2="28"/>
+                            <line x1="103" y1="32" x2="121" y2="36"/>
+                            <line x1="103" y1="40" x2="121" y2="44"/>
+                        </g>
+                        <!-- End Effector / Gripper Head -->
+                        <rect x="95" y="218" width="34" height="22" rx="4" fill="#334155"/>
+                        <rect x="101" y="240" width="22" height="14" rx="2" fill="#00539F"/>
+
+                        <!-- Official DELTA Branding on SCARA Housing -->
+                        <g transform="translate(152, 98)">
+                            <polygon points="13,0 0,21 26,21" fill="#00539F"/>
+                            <circle cx="13" cy="14.5" r="4" fill="#FFFFFF"/>
+                            <text x="32" y="19.5" fill="#00539F" font-family="Inter, sans-serif" font-weight="800" font-size="18" letter-spacing="0.8">DELTA</text>
+                        </g>
+                    </g>
+
+                    <!-- Futuristic Optical Data Light Beam Sweeping Across Conveyor -->
+                    <polygon points="150,248 960,348 960,378 150,256" fill="url(#cyberBeam)" filter="url(#glowBlur)"/>
+                    <line x1="160" y1="252" x2="960" y2="362" stroke="#FFFFFF" stroke-width="2.5" stroke-opacity="0.9"/>
+                    
+                    <!-- Lens Flare Sparkles on Automation Line -->
+                    <g fill="#FFFFFF" filter="url(#glowBlur)">
+                        <circle cx="345" cy="278" r="7"/>
+                        <circle cx="565" cy="308" r="10"/>
+                    </g>
+                    <g stroke="#FFFFFF" stroke-width="2" stroke-linecap="round">
+                        <line x1="540" y1="308" x2="590" y2="308"/>
+                        <line x1="565" y1="285" x2="565" y2="331"/>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Smooth Left & Bottom Gradient Overlays for 100% Crisp Text Readability -->
+            <div class="absolute inset-0 hero-left-fade pointer-events-none"></div>
+            <div class="absolute inset-x-0 bottom-0 h-28 hero-bottom-fade pointer-events-none"></div>
+
+            <!-- Left-Aligned Hero Content -->
+            <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-sky-200/80 shadow-sm text-delta-blue text-xs font-semibold tracking-wide mb-4">
+                        <span class="w-2 h-2 rounded-full bg-delta-cyan animate-pulse"></span>
+                        <span>DELTA AUTOMATION ACADEMY &bull; POST-TEST</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-bold text-delta-blue tracking-tight leading-tight">
+                        แบบทดสอบหลังเรียน (Post-Test)
+                    </h1>
+
+                    <h2 class="text-lg sm:text-xl lg:text-[22px] font-bold text-slate-800 mt-2.5 leading-snug">
+                        โครงการพัฒนาทักษะอุตสาหกรรมด้านเทคโนโลยีและระบบอัตโนมัติสำหรับนักเรียนอาชีวะ
+                    </h2>
+
+                    <p class="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
+                        <span class="font-inter font-semibold text-delta-blue">Vocational Industry Skills in Technology &amp; Automation</span>
+                        <span class="hidden sm:inline"> &mdash; </span>
+                        <br class="sm:hidden">
+                        กรุณาเลือกแบบทดสอบหลังเรียนตามวันที่มีการอบรม เพื่อประเมินผลการเรียนรู้
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. THREE TEST CARDS OVERLAPPING HERO SECTION -->
+        <main class="relative z-20 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 -mt-20 sm:-mt-24 lg:-mt-28 pb-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7">
+                
+                <!-- CARD 1: DAY 1 -->
+                <article class="group bg-white rounded-2xl border border-slate-200/80 shadow-card hover:shadow-card-hover hover:-translate-y-1.5 transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <!-- Top Section: Pill + Details on Left, Custom PLC SVG Icon on Right -->
+                        <div class="flex items-start justify-between gap-3 mb-5">
+                            <div>
+                                <span class="inline-block px-3.5 py-1 rounded-full bg-delta-cyan text-white text-xs font-bold tracking-wider uppercase font-inter shadow-xs mb-3">
+                                    DAY 1
+                                </span>
+                                <h3 class="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-delta-blue transition-colors">
+                                    แบบทดสอบหลังเรียน วันที่ 1
+                                </h3>
+                                <p class="text-sm font-medium text-slate-600 mt-1">
+                                    ความรู้พื้นฐานระบบอัตโนมัติ และ PLC
+                                </p>
+                                <p class="text-xs sm:text-[13px] text-slate-500 mt-2.5 font-medium">
+                                    เวลาที่แนะนำ: <span class="text-slate-700 font-semibold">15 นาที</span> | <span class="text-delta-blue font-bold">10 ข้อ</span>
+                                </p>
+                            </div>
+
+                            <!-- Custom SVG Icon: PLC Controller in Delta Blue -->
+                            <div class="w-14 h-14 rounded-2xl bg-sky-50 border border-sky-100 text-delta-blue flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">
+                                <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="5" y="6" width="26" height="24" rx="3" stroke="#00539F" stroke-width="2" fill="#E6F6FD"/>
+                                    <line x1="14" y1="6" x2="14" y2="30" stroke="#00539F" stroke-width="1.6"/>
+                                    <rect x="8" y="10" width="3" height="2" rx="0.5" fill="#00A0E9"/>
+                                    <rect x="8" y="14" width="3" height="2" rx="0.5" fill="#00539F"/>
+                                    <rect x="8" y="18" width="3" height="2" rx="0.5" fill="#00539F"/>
+                                    <rect x="8" y="22" width="3" height="2" rx="0.5" fill="#00A0E9"/>
+                                    <rect x="17" y="10" width="10" height="7" rx="1" fill="#FFFFFF" stroke="#00539F" stroke-width="1.4"/>
+                                    <circle cx="19" cy="22" r="1.3" fill="#00539F"/>
+                                    <circle cx="23" cy="22" r="1.3" fill="#00A0E9"/>
+                                    <circle cx="27" cy="22" r="1.3" fill="#00539F"/>
+                                    <line x1="17" y1="26" x2="27" y2="26" stroke="#00539F" stroke-width="1.6" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Primary Action Button + URL Caption -->
+                    <div class="pt-2">
+                        <a href="https://forms.gle/1mpwTaabG4MD2ype6" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center gap-2 bg-delta-blue hover:bg-delta-darkBlue active:scale-[0.99] text-white font-semibold text-sm sm:text-[15px] py-3 px-4 rounded-xl shadow-sm hover:shadow transition-all duration-200">
+                            <span>เริ่มทำแบบทดสอบ วันที่ 1</span>
+                            <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                            </svg>
+                        </a>
+                        <p class="text-[11px] text-slate-400 font-inter text-center mt-2 truncate select-all">
+                            https://forms.gle/1mpwTaabG4MD2ype6
+                        </p>
+                    </div>
+                </article>
+
+                <!-- CARD 2: DAY 2 -->
+                <article class="group bg-white rounded-2xl border border-slate-200/80 shadow-card hover:shadow-card-hover hover:-translate-y-1.5 transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <!-- Top Section: Pill + Details on Left, Custom HMI & Sensor SVG Icon on Right -->
+                        <div class="flex items-start justify-between gap-3 mb-5">
+                            <div>
+                                <span class="inline-block px-3.5 py-1 rounded-full bg-delta-cyan text-white text-xs font-bold tracking-wider uppercase font-inter shadow-xs mb-3">
+                                    DAY 2
+                                </span>
+                                <h3 class="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-delta-blue transition-colors">
+                                    แบบทดสอบหลังเรียน วันที่ 2
+                                </h3>
+                                <p class="text-sm font-medium text-slate-600 mt-1">
+                                    ระบบแสดงผล HMI และเทคโนโลยีเซนเซอร์
+                                </p>
+                                <p class="text-xs sm:text-[13px] text-slate-500 mt-2.5 font-medium">
+                                    เวลาที่แนะนำ: <span class="text-slate-700 font-semibold">15 นาที</span> | <span class="text-delta-blue font-bold">10 ข้อ</span>
+                                </p>
+                            </div>
+
+                            <!-- Custom SVG Icon: HMI Screen & Sensor in Delta Blue -->
+                            <div class="w-14 h-14 rounded-2xl bg-sky-50 border border-sky-100 text-delta-blue flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">
+                                <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="4" y="6" width="22" height="17" rx="2.5" stroke="#00539F" stroke-width="2" fill="#E6F6FD"/>
+                                    <path d="M8 16H11L13 11L16 19L18 14H22" stroke="#00539F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M11 27H19M15 23V27" stroke="#00539F" stroke-width="1.8" stroke-linecap="round"/>
+                                    <!-- Sensor Probe & Signal Waves -->
+                                    <rect x="28" y="13" width="4" height="12" rx="1.5" fill="#00539F"/>
+                                    <path d="M29 9C30.8 9 32.2 10.2 32.5 11.8" stroke="#00A0E9" stroke-width="1.8" stroke-linecap="round"/>
+                                    <line x1="30" y1="25" x2="30" y2="30" stroke="#00539F" stroke-width="1.8" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Primary Action Button + URL Caption -->
+                    <div class="pt-2">
+                        <a href="https://forms.gle/viVjEiWQ1tWn9cJB7" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center gap-2 bg-delta-blue hover:bg-delta-darkBlue active:scale-[0.99] text-white font-semibold text-sm sm:text-[15px] py-3 px-4 rounded-xl shadow-sm hover:shadow transition-all duration-200">
+                            <span>เริ่มทำแบบทดสอบ วันที่ 2</span>
+                            <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                            </svg>
+                        </a>
+                        <p class="text-[11px] text-slate-400 font-inter text-center mt-2 truncate select-all">
+                            https://forms.gle/viVjEiWQ1tWn9cJB7
+                        </p>
+                    </div>
+                </article>
+
+                <!-- CARD 3: DAY 3 -->
+                <article class="group bg-white rounded-2xl border border-slate-200/80 shadow-card hover:shadow-card-hover hover:-translate-y-1.5 transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <!-- Top Section: Pill + Details on Left, Custom Robotic Arm / Integration SVG Icon on Right -->
+                        <div class="flex items-start justify-between gap-3 mb-5">
+                            <div>
+                                <span class="inline-block px-3.5 py-1 rounded-full bg-delta-cyan text-white text-xs font-bold tracking-wider uppercase font-inter shadow-xs mb-3">
+                                    DAY 3
+                                </span>
+                                <h3 class="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-delta-blue transition-colors">
+                                    แบบทดสอบหลังเรียน วันที่ 3
+                                </h3>
+                                <p class="text-sm font-medium text-slate-600 mt-1">
+                                    การบูรณาการระบบและการบำรุงรักษา
+                                </p>
+                                <p class="text-xs sm:text-[13px] text-slate-500 mt-2.5 font-medium">
+                                    เวลาที่แนะนำ: <span class="text-slate-700 font-semibold">15 นาที</span> | <span class="text-delta-blue font-bold">10 ข้อ</span>
+                                </p>
+                            </div>
+
+                            <!-- Custom SVG Icon: Robotic Arm / System Integration in Delta Blue -->
+                            <div class="w-14 h-14 rounded-2xl bg-sky-50 border border-sky-100 text-delta-blue flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">
+                                <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Conveyor Base -->
+                                    <rect x="5" y="26" width="26" height="4" rx="2" fill="#E6F6FD" stroke="#00539F" stroke-width="1.8"/>
+                                    <circle cx="9" cy="28" r="1" fill="#00539F"/>
+                                    <circle cx="18" cy="28" r="1" fill="#00539F"/>
+                                    <circle cx="27" cy="28" r="1" fill="#00539F"/>
+                                    <!-- Robotic Arm Base & Links -->
+                                    <path d="M11 26V21H17V26" stroke="#00539F" stroke-width="1.8" stroke-linejoin="round"/>
+                                    <path d="M14 21L10 13L21 8L25 13" stroke="#00539F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="10" cy="13" r="2.2" fill="#00A0E9"/>
+                                    <circle cx="21" cy="8" r="2.2" fill="#00539F"/>
+                                    <!-- Gripper -->
+                                    <path d="M23 13V16M27 13V16M22 13H28" stroke="#00539F" stroke-width="1.6" stroke-linecap="round"/>
+                                    <!-- Workpiece Box -->
+                                    <rect x="22" y="19" width="6" height="6" rx="1" fill="#E6F6FD" stroke="#00A0E9" stroke-width="1.6"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Primary Action Button + URL Caption -->
+                    <div class="pt-2">
+                        <a href="https://forms.gle/mbpynLBdojNcuE6p9" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center gap-2 bg-delta-blue hover:bg-delta-darkBlue active:scale-[0.99] text-white font-semibold text-sm sm:text-[15px] py-3 px-4 rounded-xl shadow-sm hover:shadow transition-all duration-200">
+                            <span>เริ่มทำแบบทดสอบ วันที่ 3</span>
+                            <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                            </svg>
+                        </a>
+                        <p class="text-[11px] text-slate-400 font-inter text-center mt-2 truncate select-all">
+                            https://forms.gle/mbpynLBdojNcuE6p9
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- 4. INSTRUCTION NOTICE BOX (Below Cards) -->
+            <div class="mt-7 sm:mt-8 bg-white rounded-xl border border-slate-200/90 shadow-xs px-5 py-4 text-center">
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    <span class="font-bold text-slate-900">คำแนะนำ:</span> 
+                    โปรดใช้บัญชี Google ของท่านในการเข้าทำแบบทดสอบ 
+                    <span class="mx-1.5 text-slate-300">|</span> 
+                    <span class="inline-block font-semibold text-delta-blue bg-sky-50 border border-sky-200/80 px-2.5 py-0.5 rounded-md mt-1 sm:mt-0">
+                        โปรดทำจนกว่าคะแนนได้ 80% อย่างต่ำ
+                    </span>
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <!-- 5. FOOTER (ONLY Delta Electronics Thailand PCL., NO สอศ.) -->
+    <footer class="w-full bg-white border-t border-slate-200/80 py-4 px-4 text-center">
+        <p class="text-xs sm:text-[13px] text-slate-500 font-inter">
+            &copy; Delta Electronics (Thailand) PCL. | Vocational Industry Skills in Technology &amp; Automation
+        </p>
+    </footer>
+
+</body>
+</html>
